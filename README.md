@@ -5,7 +5,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Companion repository for the systematic review and meta-analysis submitted to *Frontiers in Immunology* (**Diab AA, Seddek MN**, Benha University, Egypt).  
-**PROSPERO:** `CRD420261572661` | **Zenodo Concept DOI (latest version):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
+**PROSPERO:** `CRD420261572661` | **Zenodo v5.0.0 DOI:** [10.5281/zenodo.24603493](https://doi.org/10.5281/zenodo.24603493) | **Zenodo Concept DOI (all versions):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
 
 ---
 
