@@ -1,0 +1,24 @@
+experiment,publication,route,adjuvant,vaccinated_survivors,vaccinated_n,control_survivors,control_n,ln_RR,var_ln_RR,RR,RD_adjusted
+Badmasti,Badmasti 2015,IP,Alum,15,21,0,7,2.4224,1.8941,11.273,0.6420
+Singh,Singh 2017,IN,Alum,8,10,0,10,2.8332,1.9358,17.000,0.7273
+Rasooli,Rasooli 2020,IP,Freund,8,8,0,6,2.5819,1.8637,13.222,0.8730
+Araujo,Araujo 2021,IP,Alum,7,10,3,10,0.8473,0.2762,2.333,0.4000
+Mansouri,Mansouri 2023,IP,Freund,42,42,7,14,0.6815,0.0669,1.977,0.4884
+Huang15,Huang 2015,IP,Alum,6,6,1,6,1.4663,0.5348,4.333,0.7143
+Abdollahi,Abdollahi 2023,IN,Freund,16,16,0,8,2.8605,1.8907,17.471,0.9150
+Huang16,Huang 2016,IP,Alum,10,24,0,6,1.7716,1.9124,5.880,0.3486
+Akbari,Akbari 2022,IP,Freund,11,21,0,7,2.1239,1.9165,8.364,0.4602
+Chaud,Chaudhuri 2022,IP,Freund,33,42,0,6,2.3894,1.8637,10.907,0.7076
+Qamsari,Qamsari 2020,IP,Freund,24,46,0,8,2.2389,1.9084,9.383,0.4657
+Ren,Ren 2019,IP,Freund,8,9,0,9,2.8332,1.9176,17.000,0.8000
+Hagag,Hagag 2022,IP,Alum,23,30,2,10,1.3437,0.4101,3.833,0.5667
+Prather1,Prather 2026,IP,Other,14,20,0,10,2.7207,1.9304,15.190,0.6450
+Prather2,Prather 2026,IP,Other,16,20,0,10,2.8499,1.9221,17.286,0.7403
+Singh16,Singh 2016,IT,Freund,5,10,0,10,2.3979,2.0000,11.000,0.4545
+Garg,Garg 2016,IT,Freund,2,10,0,10,1.6094,2.2182,5.000,0.1818
+Skern,Skerniskyte 2019,IP,Freund,3,5,0,5,1.9459,1.9524,7.000,0.5000
+Behrouz,Behrouz 2024,IP,None,9,16,0,8,2.3085,1.9353,10.059,0.5033
+FreitasAg,Freitas 2024,IP,Other,7,7,0,7,2.7081,1.8833,15.000,0.8750
+FreitasAlum,Freitas 2024,IP,Alum,7,7,0,7,2.7081,1.8833,15.000,0.8750
+Jeffreys,Jeffreys 2024,IN,Other,6,10,0,10,2.5649,1.9720,13.000,0.5455
+Zhu,Zhu 2025,IT,Mixed,9,12,0,12,2.9444,1.9514,19.000,0.6923

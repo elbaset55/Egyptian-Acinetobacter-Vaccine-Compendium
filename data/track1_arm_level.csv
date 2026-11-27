@@ -1,0 +1,51 @@
+experiment,publication,route,adjuvant,arm,platform,vaccinated_survivors,vaccinated_n,control_survivors,control_n,control_inferred_from_text
+Badmasti,Badmasti 2015,IP,Alum,AbOmpA,OmpA,5,7,0,7,no
+Badmasti,Badmasti 2015,IP,Alum,Bap,Other,3,7,0,7,no
+Badmasti,Badmasti 2015,IP,Alum,AbOmpA+Bap,Multivalent,7,7,0,7,no
+Singh,Singh 2017,IN,Alum,rBamA,BamA/Oma87,8,10,0,10,no
+Rasooli,Rasooli 2020,IP,Freund,rOma87,BamA/Oma87,8,8,0,6,yes
+Araujo,Araujo 2021,IP,Alum,IB-rBamA,BamA/Oma87,7,10,3,10,no
+Mansouri,Mansouri 2023,IP,Freund,Oma87,BamA/Oma87,14,14,7,14,no
+Mansouri,Mansouri 2023,IP,Freund,Bap,Other,14,14,7,14,no
+Mansouri,Mansouri 2023,IP,Freund,Oma87+Bap,Multivalent,14,14,7,14,no
+Huang15,Huang 2015,IP,Alum,Trx-OmpW,OmpW,6,6,1,6,no
+Abdollahi,Abdollahi 2023,IN,Freund,OmpW2,OmpW,8,8,0,8,yes
+Abdollahi,Abdollahi 2023,IN,Freund,OmpW2 ep1+3,OmpW,8,8,0,8,yes
+Huang16,Huang 2016,IP,Alum,Omp22 50,Other,6,6,0,6,no
+Huang16,Huang 2016,IP,Alum,Omp22 20,Other,2,6,0,6,no
+Huang16,Huang 2016,IP,Alum,Omp22 10,Other,2,6,0,6,no
+Huang16,Huang 2016,IP,Alum,Omp22 5,Other,0,6,0,6,no
+Akbari,Akbari 2022,IP,Freund,BauA l7,Other,3,7,0,7,no
+Akbari,Akbari 2022,IP,Freund,Omp34 l3,Other,3,7,0,7,no
+Akbari,Akbari 2022,IP,Freund,BauA+Omp34,Multivalent,5,7,0,7,no
+Chaud,Chaudhuri 2022,IP,Freund,rBauA,Other,6,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l5,Other,4,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l7,Other,6,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l8,Other,3,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l7+5,Multivalent,5,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l8+5,Multivalent,4,6,0,6,no
+Chaud,Chaudhuri 2022,IP,Freund,l8+7+5,Multivalent,5,6,0,6,no
+Qamsari,Qamsari 2020,IP,Freund,rZnuD,Other,5,8,0,8,no
+Qamsari,Qamsari 2020,IP,Freund,l2,Other,3,8,0,8,no
+Qamsari,Qamsari 2020,IP,Freund,l5,Other,2,8,0,8,no
+Qamsari,Qamsari 2020,IP,Freund,l7,Other,4,8,0,8,no
+Qamsari,Qamsari 2020,IP,Freund,l11,Other,2,6,0,8,no
+Qamsari,Qamsari 2020,IP,Freund,4-loop,Multivalent,8,8,0,8,no
+Ren,Ren 2019,IP,Freund,rMEP,Multivalent,8,9,0,9,no
+Hagag,Hagag 2022,IP,Alum,Wza,Other,7,10,2,10,no
+Hagag,Hagag 2022,IP,Alum,YiaD,Other,6,10,2,10,no
+Hagag,Hagag 2022,IP,Alum,Wza+YiaD,Multivalent,10,10,2,10,no
+Prather1,Prather 2026,IP,Other,AMEV1,Multivalent,6,10,0,10,no
+Prather1,Prather 2026,IP,Other,AMEV2,Multivalent,8,10,0,10,no
+Prather2,Prather 2026,IP,Other,AMEV2,Multivalent,7,10,0,10,no
+Prather2,Prather 2026,IP,Other,AMEV5,Multivalent,9,10,0,10,no
+Singh16,Singh 2016,IT,Freund,FilF,Other,5,10,0,10,no
+Garg,Garg 2016,IT,Freund,NucAb,Other,2,10,0,10,no
+Skern,Skerniskyte 2019,IP,Freund,Blp1,Other,3,5,0,5,no
+Behrouz,Behrouz 2024,IP,None,FliC-Omp22,Other,6,8,0,8,no
+Behrouz,Behrouz 2024,IP,None,Omp22,Other,3,8,0,8,no
+FreitasAg,Freitas 2024,IP,Other,AgNP,Other,7,7,0,7,no
+FreitasAlum,Freitas 2024,IP,Alum,Alum,Other,7,7,0,7,no
+Jeffreys,Jeffreys 2024,IN,Other,AMEV2,Multivalent,6,10,0,10,no
+Zhu,Zhu 2025,IT,Mixed,rOmpW+Freund,OmpW,4,6,0,12,no
+Zhu,Zhu 2025,IT,Mixed,DCpep-NM-PLGA-rOmpW,OmpW,5,6,0,12,no
