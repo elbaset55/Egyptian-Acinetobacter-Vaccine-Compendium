@@ -35,7 +35,7 @@ Section numbers refer to the main manuscript. Items that were not performed are 
 | **RESULTS** | 16a | Describe the results of the search and selection process, from the number of records identified to the number of studies included, ideally using a flow diagram. | Section 3.1; Figure 1 |
 |  | 16b | Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded. | Section 3.1; Supplementary Table S2 (all 76 excluded survival and candidate vaccine records with specific reasons) |
 |  | 17 | Cite each included study and present its characteristics. | Tables 1, 3, and 4 |
-|  | 18 | Present assessments of risk of bias for each included study. | Section 3.4; Figure 5B (21-publication SYRCLE audit); Table 3 and Figure 7 (Track 2 scores) |
+|  | 18 | Present assessments of risk of bias for each included study. | Section 3.4; Figure 5B; Zenodo/GitHub CSV (`Track1_21_SYRCLE_verified.csv`); Table 3 and Figure 7 (Track 2 scores) |
 |  | 19 | For all outcomes, present for each study the summary statistics for each group and an effect estimate and its precision. | Table 1; Figure 2 |
 |  | 20a | For each synthesis, briefly summarise the characteristics and risk of bias among contributing studies. | Sections 3.2–3.4; Table 2 |
 |  | 20b | Present results of all statistical syntheses conducted, with effect estimates and precision and heterogeneity statistics. | Sections 3.2 and 3.3; Table 2; Figures 2, 3, and 6 |
