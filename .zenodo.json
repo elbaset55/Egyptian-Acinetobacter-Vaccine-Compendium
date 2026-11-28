@@ -1,8 +1,8 @@
 {
   "title": "Subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii: data, code and figures for a systematic review and meta-analysis",
-  "version": "v5.0.0",
+  "version": "v5.0.1",
   "upload_type": "dataset",
-  "publication_date": "2026-11-27",
+  "publication_date": "2026-11-28",
   "license": "cc-by-4.0",
   "access_right": "open",
   "creators": [
@@ -38,5 +38,5 @@
       "scheme": "url"
     }
   ],
-  "description": "Extracted data, analysis code, figures and supplementary material for a three-track systematic review and meta-analysis (PRISMA 2020, SYRCLE) of subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii. Track 1 pools 23 murine challenge experiments from 21 publications (N = 598 mice): survival 71.9% vs 6.6%, RR 3.79 (95% CI 2.69-5.34). Version 5.0.0 adds Zhu et al. 2025, reduces Supplementary Table S2 to 76 exclusions, adds sensitivity analyses, and provides figures rebuilt to journal specification. PROSPERO CRD420261572661."
+  "description": "Extracted data, analysis code, figures and supplementary material for a three-track systematic review and meta-analysis (PRISMA 2020, SYRCLE) of subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii. Track 1 pools 23 murine challenge experiments from 21 publications (N = 598 mice): survival 71.9% vs 6.6%, RR 3.79 (95% CI 2.69-5.34). Version 5.0.0 adds Zhu et al. 2025, reduces Supplementary Table S2 to 76 exclusions, adds sensitivity analyses, and provides figures rebuilt to journal specification. PROSPERO CRD420261572661. Version 5.0.1 (28 November 2026) adds top-level Track 1 CSV matrices (23 experiments, 50 arms, 31 platform units, 21-pub LOO & SYRCLE), Table S2 (76 exclusions CSV), compute_track1_v5.py, updated meta_analysis_results.json, and revised Supplementary Checklist."
 }
