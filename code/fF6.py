@@ -8,7 +8,7 @@ def fig6(zhu):
     U=build(zhu); P=pooled(U); k=len(U); mu=np.exp(P['mu'])
     H=7.2; fig=plt.figure(figsize=(W,H))
     # ---- A
-    ax=fig.add_axes([2.55/W,4.55/H,2.45/W,2.15/H]); ax.set_xscale('log'); ax.set_xlim(0.75,130)
+    ax=fig.add_axes([2.68/W,4.55/H,2.38/W,2.15/H]); ax.set_xscale('log'); ax.set_xlim(0.75,130)
     gs=[];rows=[]
     for r,nm in (('IP','Intraperitoneal (k = %d)'),('IN','Intranasal (k = %d)'),('IT','Intratracheal (k = %d)')):
         us=[u for u in U if u['route']==r]; q=pooled(us); gs.append(q); rows.append((nm%len(us),q))
@@ -28,7 +28,7 @@ def fig6(zhu):
     ax.set_xlabel('Subgroup pooled RR [95% Wald CI]',fontweight='bold',color=INK)
     fig.text(0.03,1-0.12/H,'A  Subgroups by challenge route and adjuvant class',fontweight='bold',color=INK,fontsize=8.5,va='top')
     # ---- B
-    bx=fig.add_axes([2.55/W,0.95/H,2.45/W,2.75/H]); bx.set_xscale('log'); bx.set_xlim(0.9,40)
+    bx=fig.add_axes([2.68/W,0.95/H,2.38/W,2.75/H]); bx.set_xscale('log'); bx.set_xlim(0.9,40)
     def row(us,kind):
         q=pooled(us); r=pooled(us,True); ci=(np.exp(q['hk'][0]),np.exp(q['hk'][1])) if kind=='hk' else tuple(np.exp(q['dl']))
         return np.exp(q['mu']),ci,100*r['mu']
@@ -40,7 +40,7 @@ def fig6(zhu):
     N=lambda us: sum(u['n1']+u['n2'] for u in us)
     items=[(f'Primary, all (k = {k}, N = {N(U)})',*row(U,'hk'),'prim'),(f'Fixed-effect IV (k = {k})',mu,tuple(np.exp(P['dl'])),None,'fe'),
       (f'Omit inferred controls (k = {len(inf)})',*row(inf,'hk'),'sens'),(f'IP challenge only (k = {len(ip)})',*row(ip,'hk'),'sens'),(f'Omit Garg 48-h readout (k = {len(ng)})',*row(ng,'hk'),'sens'),
-      (f'Primary-search set, {npre} pubs (k = {len(pr)})',*row(pr,'hk'),'sens'),(f'Follow-up ≥ 7 days (k = {len(fu)})',*row(fu,'hk'),'sens'),(f'Surviving controls only (k = {len(ecp)})',*row(ecp,'hk'),'sens'),
+      (f'Primary-search set (14 + Zhu = {npre} pubs, k = {len(pr)})' if zhu else f'Primary-search set, {npre} pubs (k = {len(pr)})',*row(pr,'hk'),'sens'),(f'Follow-up ≥ 7 days (k = {len(fu)})',*row(fu,'hk'),'sens'),(f'Surviving controls only (k = {len(ecp)})',*row(ecp,'hk'),'sens'),
       (f'Mantel–Haenszel (k = {k})',mhr,mhc,None,'fe'),(f'Leave-one-out range ({len(L)} pubs)',None,(lmin,lmax),None,'loo')]
     nI=len(items); bx.set_ylim(nI-0.4,-0.6)
     bx.axvspan(np.exp(P['hk'][0]),np.exp(P['hk'][1]),color=SKY,zorder=0); bx.axvline(1,color=SLATE,ls=':',lw=1.0); bx.axvline(mu,color='#b91c1c',ls='--',lw=1.1)

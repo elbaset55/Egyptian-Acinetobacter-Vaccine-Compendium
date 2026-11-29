@@ -1,8 +1,8 @@
 {
   "title": "Subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii: data, code and figures for a systematic review and meta-analysis",
-  "version": "v5.0.1",
+  "version": "v5.0.2",
   "upload_type": "dataset",
-  "publication_date": "2026-11-28",
+  "publication_date": "2026-11-29",
   "license": "cc-by-4.0",
   "access_right": "open",
   "creators": [
@@ -38,5 +38,5 @@
       "scheme": "url"
     }
   ],
-  "description": "Extracted data, analysis code, figures and supplementary material for a three-track systematic review and meta-analysis (PRISMA 2020, SYRCLE) of subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii. Track 1 pools 23 murine challenge experiments from 21 publications (N = 598 mice): survival 71.9% vs 6.6%, RR 3.79 (95% CI 2.69-5.34). Version 5.0.0 adds Zhu et al. 2025, reduces Supplementary Table S2 to 76 exclusions, adds sensitivity analyses, and provides figures rebuilt to journal specification. PROSPERO CRD420261572661. Version 5.0.1 (28 November 2026) adds top-level Track 1 CSV matrices (23 experiments, 50 arms, 31 platform units, 21-pub LOO & SYRCLE), Table S2 (76 exclusions CSV), compute_track1_v5.py, updated meta_analysis_results.json, and revised Supplementary Checklist."
+  "description": "Extracted data, analysis code, figures and supplementary material for a three-track systematic review and meta-analysis (PRISMA 2020, SYRCLE) of subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii. Track 1 pools 23 murine challenge experiments from 21 publications (N = 598 mice): survival 71.9% vs 6.6%, RR 3.79 (95% CI 2.69-5.34). Version 5.0.0 adds Zhu et al. 2025, reduces Supplementary Table S2 to 76 exclusions, adds sensitivity analyses, and provides figures rebuilt to journal specification. PROSPERO CRD420261572661. Version 5.0.1 (28 November 2026) adds top-level Track 1 CSV matrices (23 experiments, 50 arms, 31 platform units, 21-pub LOO & SYRCLE), Table S2 (76 exclusions CSV), compute_track1_v5.py, updated meta_analysis_results.json, and revised Supplementary Checklist. Version 5.0.2 (29 November 2026) incorporates post-audit forensic refinements across all three tracks: full-text verification of cohort ICU mortality (40.4-75.2%, including Itani et al. 79/105 with 75.2% complete follow-up), Hafiz et al. non-CRAB class-level denominator transparency, Fam/Gamal 7-WGS-isolate sample overlap annotation in Track3_17_cohorts_verified.csv, borderline scoring transparency notes in Track2_22_insilico_rubric_verified.csv (mean 4.91 +/- 2.00 preserved), corrected IC43 clinical trial framing, rebuilt Figures 1, 3, 6, 8, and 9 (600 DPI TIFF/PNG), and updated R 4.6.2 verification (R_v5_Forest_and_LOO_Verification.png)."
 }

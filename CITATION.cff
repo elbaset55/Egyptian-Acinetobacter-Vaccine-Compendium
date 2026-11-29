@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "Subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii: open-science data, PRISMA 2020 / SYRCLE matrices, and reproducible meta-analysis compendium"
-version: "5.0.1"
-date-released: "2026-11-28"
+version: "5.0.2"
+date-released: "2026-11-29"
 doi: 10.5281/zenodo.24214866
 license: CC-BY-4.0
 type: dataset

@@ -1,11 +1,19 @@
-# Egyptian *Acinetobacter baumannii* Vaccine & Epidemiology Compendium (v5.0.0 / v5.0.1 Data Package)
+# Egyptian *Acinetobacter baumannii* Vaccine & Epidemiology Compendium (v5.0.2 Data Package)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24214866.svg)](https://doi.org/10.5281/zenodo.24214866)
 [![PROSPERO](https://img.shields.io/badge/PROSPERO-CRD420261572661-0F766E.svg)](https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD420261572661)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Companion repository for the systematic review and meta-analysis submitted to *Frontiers in Immunology* (**Diab AA, Seddek MN**, Benha University, Egypt).  
-**PROSPERO:** `CRD420261572661` | **Zenodo v5.0.1 DOI:** [10.5281/zenodo.24622823](https://doi.org/10.5281/zenodo.24622823) | **Zenodo Concept DOI (latest version):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
+**PROSPERO:** `CRD420261572661` | **Zenodo v5.0.2 DOI:** [10.5281/zenodo.24655513](https://doi.org/10.5281/zenodo.24655513) | **Zenodo Concept DOI (latest version):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
+
+---
+
+## What Changed in v5.0.2 (November 29, 2026)
+- **Track 3 Clinical Epidemiology (`Track3_17_cohorts_verified.csv`, `Figure_8`):** Verified ICU mortality range **`40.4%–75.2%`** including Itani et al. (2023) **`79/105` (`75.2%`)** complete 30-day follow-up (`71.2%` overall including 6 lost to follow-up), added class-level imipenem/meropenem sensitivity documentation for Hafiz et al. (`~98%`), and annotated 7-WGS-isolate sample overlap between Fam et al. and Gamal et al. in Cairo/Giza.
+- **Track 2 *In Silico* Rubric Transparency (`Track2_22_insilico_rubric_verified.csv`, `Figure_7`):** Preserved original 7-domain rubric scores (`mean = 4.91 ± 2.00 / 14`, median `5.0`, range `2–8`) alongside explicit borderline-decision audit notes and GRCh38 short $k$-mer / extracellular loop / HLA checks.
+- **Track 1, Clinical Benchmark & Publication Figures (`Figure_1`, `Figure_3`, `Figure_6`, `Figure_9`):** Rebuilt Figures 1, 3, 6, 8, and 9 (`180 mm`, `600 DPI` TIFF & PNG) with exact F1–F12 consistency, verified Phase II/III IC43 (`Adlbrecht et al. 2020`, `799` patients, `~70%` timing-of-infection subgroup; `Westritschnig et al. 2014`, `163` healthy adults), and expanded the manuscript bibliography to `129` sequential references across `56` unique publications.
+- **Reproducible Scripts & Checklists:** Updated `code/generate_figures_in_R.R` (`R 4.6.2` cross-verification plot `figures/R_v5_Forest_and_LOO_Verification.png`), `docs/PRISMA_2020_CHECKLIST.md`, `docs/Table_S1_PICOS_Framework.md`, and `docs/Supplementary_Material_Checklist_S1_Tables_S1_S2.pdf` to cite Zenodo `v5.0.2` (`10.5281/zenodo.24655513`).
 
 ---
 

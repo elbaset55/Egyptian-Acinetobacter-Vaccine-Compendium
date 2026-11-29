@@ -1,8 +1,8 @@
 # ==============================================================================
-# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.0)
+# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.2)
 # Title: Subunit and multi-epitope vaccines against carbapenem-resistant
 #        Acinetobacter baumannii: a systematic review and meta-analysis
-# Registration: PROSPERO CRD420261572661 | Zenodo: 10.5281/zenodo.24622823
+# Registration: PROSPERO CRD420261572661 | Zenodo: 10.5281/zenodo.24655513
 # Note: Strictly uses base R (stats, graphics, grDevices) with zero external
 #       package dependencies so verification runs out-of-the-box on R 4.6.2.
 # ==============================================================================
@@ -143,9 +143,19 @@ cat(sprintf(
   "  LOO (21 pubs): RR range = %.2f to %.2f; lowest HKSJ lower bound = %.2f\n",
   min(loo_df$rr), max(loo_df$rr), min(loo_df$hksj_lo)
 ))
+prim_exps <- c("Badmasti","Singh","Rasooli","Araujo","Mansouri","Huang15","Abdollahi","Huang16","Akbari","Chaud","Qamsari","Ren","Hagag","Prather1","Prather2","Zhu")
+is_prim <- t1$experiment %in% prim_exps
+res_prim_rr <- dl_pool(lnRR[is_prim], var_lnRR[is_prim])
+res_prim_rd <- dl_pool(rd_h[is_prim], var_rd_h[is_prim])
+cat(sprintf(
+  "  Primary-search set (14 + Zhu = 15 pubs, k = %d, N = %d): RR = %.2f [HKSJ %.2f-%.2f], RD = +%.1f pp\n",
+  sum(is_prim), sum(nv[is_prim]) + sum(nc[is_prim]),
+  exp(res_prim_rr$mu), exp(res_prim_rr$hksj_ci[1]), exp(res_prim_rr$hksj_ci[2]), res_prim_rd$mu
+))
 
 # 2. Track 2: In Silico MEVC Quality Rubric (k = 22 studies)
 t2 <- read.csv(file.path(data_dir, "Track2_22_insilico_rubric_verified.csv"), stringsAsFactors = FALSE)
+stopifnot(nrow(t2) == 22, abs(mean(t2$total_verified_14) - 4.909091) < 1e-4)
 cat(sprintf(
   "Track 2 Rubric Score (k = %d): Mean = %.2f +/- %.2f / 14 (Median = %.1f, Range = %d-%d)\n",
   nrow(t2), mean(t2$total_verified_14), sd(t2$total_verified_14),
@@ -154,15 +164,52 @@ cat(sprintf(
 
 # 3. Track 3: Regional ICU Epidemiology (k = 17 cohorts)
 t3 <- read.csv(file.path(data_dir, "Track3_17_cohorts_verified.csv"), stringsAsFactors = FALSE)
+stopifnot(nrow(t3) == 17, sum(as.numeric(t3$n_isolates_analyzed)) == 1724)
 eg_unsel <- subset(t3, region_group == "Egypt" & selection_category == "Unselected_Surveillance" & carbapenem_reported == "True")
 wt_eg <- sum(as.numeric(eg_unsel$carbapenem_r_n_derived)) / sum(as.numeric(eg_unsel$n_isolates_analyzed)) * 100
+all_unsel <- subset(t3, selection_category == "Unselected_Surveillance" & carbapenem_reported == "True")
+wt_all_unsel <- sum(as.numeric(all_unsel$carbapenem_r_n_derived)) / sum(as.numeric(all_unsel$n_isolates_analyzed)) * 100
+non_crab_det <- subset(t3, selection_category != "CRAB_Preselected" & carbapenem_reported == "True" & cohort_id != "MENA_05")
+non_crab_sens <- subset(t3, selection_category != "CRAB_Preselected" & carbapenem_reported == "True")
+bmd_cohorts <- subset(t3, colistin_is_verified_bmd == "True")
+bmd_eg <- subset(bmd_cohorts, region_group == "Egypt")
+mort_cohorts <- subset(t3, !is.na(mortality_deaths_n) & !is.na(mortality_denom_n))
+mort_pcts <- mort_cohorts$mortality_deaths_n / mort_cohorts$mortality_denom_n * 100
 alotaibi <- subset(t3, grepl("Alotaibi", study))
+itani <- subset(t3, grepl("Itani", study))
+hafiz <- subset(t3, grepl("Hafiz", study))
+stopifnot(
+  sum(as.numeric(eg_unsel$carbapenem_r_n_derived)) == 500,
+  sum(as.numeric(eg_unsel$n_isolates_analyzed)) == 551,
+  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)) == 908,
+  sum(as.numeric(non_crab_det$n_isolates_analyzed)) == 974,
+  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)) == 1021,
+  sum(as.numeric(non_crab_sens$n_isolates_analyzed)) == 1089,
+  nrow(bmd_cohorts) == 4, nrow(bmd_eg) == 3,
+  itani$mortality_deaths_n == 79, itani$mortality_denom_n == 105
+)
 cat(sprintf(
-  "Track 3 Unselected Egypt CRAB (k = %d, N = %d): %.1f%% (%d/%d) | Alotaibi 2021 mortality = %.1f%% (%d/%d)\n",
+  "Track 3 Unselected Egypt CRAB (k = %d, N = %d): %.1f%% (%d/%d) | All Unselected (k = %d, N = %d): %.1f%% (%d/%d)\n",
   nrow(eg_unsel), sum(as.numeric(eg_unsel$n_isolates_analyzed)), wt_eg,
   sum(as.numeric(eg_unsel$carbapenem_r_n_derived)), sum(as.numeric(eg_unsel$n_isolates_analyzed)),
-  alotaibi$mortality_deaths_n / alotaibi$mortality_denom_n * 100,
-  alotaibi$mortality_deaths_n, alotaibi$mortality_denom_n
+  nrow(all_unsel), sum(as.numeric(all_unsel$n_isolates_analyzed)), wt_all_unsel,
+  sum(as.numeric(all_unsel$carbapenem_r_n_derived)), sum(as.numeric(all_unsel$n_isolates_analyzed))
+))
+cat(sprintf(
+  "Track 3 Non-CRAB-Preselected CRAB: %.1f%% (%d/%d, k = %d excl. Hafiz) vs %.1f%% (~%d/%d, k = %d sens. incl. Hafiz ~98%%)\n",
+  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)) / sum(as.numeric(non_crab_det$n_isolates_analyzed)) * 100,
+  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)), sum(as.numeric(non_crab_det$n_isolates_analyzed)), nrow(non_crab_det),
+  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)) / sum(as.numeric(non_crab_sens$n_isolates_analyzed)) * 100,
+  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)), sum(as.numeric(non_crab_sens$n_isolates_analyzed)), nrow(non_crab_sens)
+))
+cat(sprintf(
+  "Track 3 Ref. BMD Colistin-R (k = %d): %.1f%%-%.1f%% (Egypt k = %d: %.1f%%-%.1f%%) | Mortality (k = %d): %.1f%%-%.1f%% (Alotaibi %.1f%% [%d/%d], Hafiz %.1f%% [%d/%d], Itani %.1f%% [%d/%d] at 30d)\n",
+  nrow(bmd_cohorts), min(as.numeric(bmd_cohorts$colistin_r_pct)), max(as.numeric(bmd_cohorts$colistin_r_pct)),
+  nrow(bmd_eg), min(as.numeric(bmd_eg$colistin_r_pct)), max(as.numeric(bmd_eg$colistin_r_pct)),
+  nrow(mort_cohorts), min(mort_pcts), max(mort_pcts),
+  alotaibi$mortality_deaths_n / alotaibi$mortality_denom_n * 100, alotaibi$mortality_deaths_n, alotaibi$mortality_denom_n,
+  hafiz$mortality_deaths_n / hafiz$mortality_denom_n * 100, hafiz$mortality_deaths_n, hafiz$mortality_denom_n,
+  itani$mortality_deaths_n / itani$mortality_denom_n * 100, itani$mortality_deaths_n, itani$mortality_denom_n
 ))
 
 # 4. Generate Clean R 4.6.2 Cross-Verification Graphic (Forest + LOO side-by-side)
@@ -240,7 +287,7 @@ legend(
 )
 
 mtext(
-  "Independent R 4.6.2 Cross-Verification (v5.0.0: k = 23 Expts, 21 Pubs, N = 598 Mice | Zenodo: 10.5281/zenodo.24622823)",
+  "Independent R 4.6.2 Cross-Verification (v5.0.2: k = 23 Expts, 21 Pubs, N = 598 Mice | Zenodo: 10.5281/zenodo.24655513)",
   outer = TRUE, side = 3, line = 1.0, cex = 1.08, font = 2, col = "#0F172A"
 )
 mtext(

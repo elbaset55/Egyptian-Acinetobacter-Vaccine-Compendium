@@ -27,7 +27,7 @@ def fig3(zhu):
     ax.set_yticks(ys); ax.set_yticklabels([f"{nm}\nk = {stat(k)['units']}, {stat(k)['arms']} arm{'s' if stat(k)['arms']>1 else ''}" for k,nm,_ in order],fontweight='bold',color=INK,linespacing=1.15)
     ax.axvline(tot,color='#b91c1c',ls='--',lw=1.2,zorder=5)
     ax.set_xlabel('Pooled vaccinated survival (%)',fontweight='bold',color=INK); ax.set_xticks([0,20,40,60,80,100]); ax.grid(axis='x',ls=':',color='#cbd5e1',zorder=0)
-    ax.set_title(f"A  Antigen-platform subgroups ({len(V)} units, {sum(x['arms'] for x in V)} arms)\nBetween-platform Q = {Qb:.2f}, df = {dfb}, p = {pb:.2f}",fontweight='bold',color=INK,fontsize=8.5,loc='left',x=-0.385)
+    ax.set_title(f"A  Antigen-platform subgroups ({len(V)} units, {sum(x['arms'] for x in V)} arms)\nBetween-platform Q = {Qb:.2f}, df = {dfb}, p = {pb:.2f} (excluding OmpA, k = 1)",fontweight='bold',color=INK,fontsize=8.5,loc='left',x=-0.385)
     ax.legend(handles=[Line2D([0],[0],color='#b91c1c',ls='--',lw=1.2,label=f'Overall vaccinated survival ({tot:.1f}%)')],loc='upper center',frameon=False,bbox_to_anchor=(0.45,-0.27))
     bx=fig.add_axes([0.62/W,0.78/H,6.4/W,2.5/H])
     data=[('Badmasti 2015\nAbOmpA+Bap',(7,7),(5,7),(3,7)),('Akbari 2022\nBauA+Omp34',(5,7),(3,7),(3,7)),('Qamsari 2020\n4-loop ZnuD',(8,8),(5,8),(2,6)),('Hagag 2022\nWza+YiaD',(10,10),(7,10),(6,10)),
