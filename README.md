@@ -1,11 +1,19 @@
-# Egyptian *Acinetobacter baumannii* Vaccine & Epidemiology Compendium (v5.0.2 Data Package)
+# Egyptian *Acinetobacter baumannii* Vaccine & Epidemiology Compendium (v5.0.3 Data Package)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24214866.svg)](https://doi.org/10.5281/zenodo.24214866)
 [![PROSPERO](https://img.shields.io/badge/PROSPERO-CRD420261572661-0F766E.svg)](https://www.crd.york.ac.uk/prospero/display_record.php?ID=CRD420261572661)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Companion repository for the systematic review and meta-analysis submitted to *Frontiers in Immunology* (**Diab AA, Seddek MN**, Benha University, Egypt).  
-**PROSPERO:** `CRD420261572661` | **Zenodo v5.0.2 DOI:** [10.5281/zenodo.24655513](https://doi.org/10.5281/zenodo.24655513) | **Zenodo Concept DOI (latest version):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
+**PROSPERO:** `CRD420261572661` | **Zenodo v5.0.3 DOI:** [10.5281/zenodo.25372311](https://doi.org/10.5281/zenodo.25372311) | **Zenodo Concept DOI (latest version):** [10.5281/zenodo.24214866](https://doi.org/10.5281/zenodo.24214866)
+
+---
+
+## What Changed in v5.0.3 (December 18, 2026)
+- **Track 1 Arm-Level Correction (`Track1_50_arms_verified.csv`):** Corrected rows 49–50 arm-level outcome assignment for **Zhu et al. (2025)** (`DCpep-NM-PLGA-rOmpW`: `5/6` [`83.33%`], `arm_RR = 20.43 [1.31–318.08]`; `rOmpW + Freund's`: `4/6` [`66.67%`], `arm_RR = 16.71 [1.04–267.67]`). Pooled `k = 23` experiment-level and platform-level synthesis metrics (`RR = 3.79`, `RD = +63.0 pp`) remain completely unchanged.
+- **Archival & Cross-Verification Sync:** Synchronized `R_v5_Forest_and_LOO_Verification.png` (`code/generate_figures_in_R.R`), `docs/PRISMA_2020_CHECKLIST.md`, `docs/Supplementary_Material_Checklist_S1_Tables_S1_S2.pdf`, `CITATION.cff`, `.zenodo.json`, `data/meta_analysis_results.json`, and `code/compute_track1_v5.py` to Zenodo `v5.0.3` (`10.5281/zenodo.25372311`) with full alignment to the companion dual-volume Benha University graduation thesis compendium.
+
+---
 
 ---
 

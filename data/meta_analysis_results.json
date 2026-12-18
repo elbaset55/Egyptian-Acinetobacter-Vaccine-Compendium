@@ -1,5 +1,5 @@
 {
- "description": "Track 1 (murine challenge) pooled results, v5.0.0. k=23 is the current analysis; k=22 is the previous version without Zhu 2025. Effects: DerSimonian-Laird random effects on ln(RR), Haldane-Anscombe +0.5 for zero cells; HKSJ intervals use max(1,q) and t(k-1). Reproduce with compute_track1_v5.py.",
+ "description": "Track 1 (murine challenge) pooled results, v5.0.3 (k=23 pooled statistics identical to v5.0.0; k=22 is the prior version without Zhu 2025). Effects: DerSimonian-Laird random effects on ln(RR), Haldane-Anscombe +0.5 for zero cells; HKSJ intervals use max(1,q) and t(k-1). Reproduce with compute_track1_v5.py.",
  "k23": {
   "k": 23,
   "publications": 21,

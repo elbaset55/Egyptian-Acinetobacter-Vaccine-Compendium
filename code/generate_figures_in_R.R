@@ -1,8 +1,8 @@
 # ==============================================================================
-# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.2)
+# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.3)
 # Title: Subunit and multi-epitope vaccines against carbapenem-resistant
 #        Acinetobacter baumannii: a systematic review and meta-analysis
-# Registration: PROSPERO CRD420261572661 | Zenodo: 10.5281/zenodo.24655513
+# Registration: PROSPERO CRD420261572661 | Zenodo: 10.5281/zenodo.25372311
 # Note: Strictly uses base R (stats, graphics, grDevices) with zero external
 #       package dependencies so verification runs out-of-the-box on R 4.6.2.
 # ==============================================================================
@@ -287,7 +287,7 @@ legend(
 )
 
 mtext(
-  "Independent R 4.6.2 Cross-Verification (v5.0.2: k = 23 Expts, 21 Pubs, N = 598 Mice | Zenodo: 10.5281/zenodo.24655513)",
+  "Independent R 4.6.2 Cross-Verification (v5.0.3: k = 23 Expts, 21 Pubs, N = 598 Mice | Zenodo: 10.5281/zenodo.25372311)",
   outer = TRUE, side = 3, line = 1.0, cex = 1.08, font = 2, col = "#0F172A"
 )
 mtext(

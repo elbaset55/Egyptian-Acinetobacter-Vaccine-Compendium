@@ -1,4 +1,4 @@
-"""Track 1 meta-analysis (v5.0.0): experiment-level pooling, k = 22 (previous version) and k = 23 (current, Zhu 2025 added).
+"""Track 1 meta-analysis (v5.0.3 release; identical k = 22 previous version and k = 23 current estimates with Zhu 2025).
 Run: python3 compute_track1_v5.py   (needs numpy, scipy). Prints every Track 1 number quoted in the manuscript."""
 import numpy as np, collections, itertools
 from scipy import stats

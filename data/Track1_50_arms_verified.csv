@@ -47,5 +47,5 @@ arm_index,exp_id,publication,doi,arm_name,platform_subgroup,challenge_route,adju
 46,Freitas_2024_exp_a,Freitas 2024,10.1016/j.vaccine.2024.04.094,rCAM87009.1 + bio-AgNP,Other,IP,Other/None,7,7,100.0,0,7,1,1,100% of n=7,15.0,1.0185,220.9196
 47,Freitas_2024_exp_b,Freitas 2024,10.1016/j.vaccine.2024.04.094,rCAM87009.1 + Alhydrogel,Other,IP,Alum,7,7,100.0,0,7,1,1,100% of n=7,15.0,1.0185,220.9196
 48,Jeffreys_2024,Jeffreys 2024,10.3390/vaccines12040358,rAMEV2 (IN main),Multivalent/chimeric,IN,Other/None,6,10,60.0,0,10,1,1,60% of n=10 over 30 d,13.0,0.8291,203.8339
-49,Zhu_2025,Zhu 2025,10.1002/eji.70019,DCpep-NM-PLGA-rOmpW,OmpW,IT,Mixed,4,6,66.67,0,12,2,1,Printed 5/6 (83.3%); vehicle and saline controls 0/6 each,16.7143,1.0437,267.6722
-50,Zhu_2025,Zhu 2025,10.1002/eji.70019,rOmpW + Freund's,OmpW,IT,Mixed,5,6,83.33,0,12,2,1,Printed 4/6 (66.7%); vehicle and saline controls 0/6 each,20.4286,1.312,318.0823
+49,Zhu_2025,Zhu 2025,10.1002/eji.70019,DCpep-NM-PLGA-rOmpW,OmpW,IT,Mixed,5,6,83.33,0,12,2,1,Printed 5/6 (83.3%); vehicle and saline controls 0/6 each,20.4286,1.312,318.0823
+50,Zhu_2025,Zhu 2025,10.1002/eji.70019,rOmpW + Freund's,OmpW,IT,Mixed,4,6,66.67,0,12,2,1,Printed 4/6 (66.7%); vehicle and saline controls 0/6 each,16.7143,1.0437,267.6722
