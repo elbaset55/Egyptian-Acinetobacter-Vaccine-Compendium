@@ -1,0 +1,21 @@
+{
+  "archive_option": "Option A (Honest archive reconstruction merging all preserved PubMed, Consensus PDF, Undermind MD, and dated ClinicalTrials.gov records without fabricating missing historical screening logs)",
+  "pubmed_unique_pmids": 208,
+  "pubmed_unique_dois": 163,
+  "pubmed_non_doi_pmids": 45,
+  "consensus_pdf_count": 5,
+  "consensus_unique_dois": 182,
+  "undermind_report_count": 7,
+  "undermind_unique_dois": 137,
+  "combined_unique_retained_dois": 333,
+  "missing_unrecoverable_records": [
+    "54 overlapping PMIDs omitted during Q4_Targeted_Antigens_Extra.json export",
+    "Record-level title/abstract screening ledger (134 legacy exclusions)",
+    "45 of 46 individual citation-level keys for initial full-text exclusions (category counts retained; Kim 2012 PMID 22132887 identified)",
+    "Original raw dual-rater Track 2 rubric sheets underlying legacy kappa = 0.88"
+  ],
+  "clinicaltrials_rerun_2026_12_18_counts": {
+    "cond_Acinetobacter_baumannii_term_vaccine": 0,
+    "term_Acinetobacter_baumannii_AND_vaccine": 0
+  }
+}

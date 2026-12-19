@@ -3,14 +3,21 @@ message: "If you use this dataset, please cite it as below."
 title: "Subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii: open-science data, PRISMA 2020 / SYRCLE matrices, and reproducible meta-analysis compendium"
 version: "5.0.3"
 date-released: "2026-12-18"
-doi: 10.5281/zenodo.24214866
+doi: 10.5281/zenodo.25372311
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25372311
+    description: "Zenodo archive for release v5.0.3 (2026-12-18)"
+  - type: doi
+    value: 10.5281/zenodo.24214866
+    description: "Zenodo Concept DOI representing all versions"
 license: CC-BY-4.0
 type: dataset
 authors:
   - family-names: Diab
     given-names: Abdelbaset A.
     orcid: "https://orcid.org/0009-0006-5919-2715"
-    affiliation: "Department of Zoology, Faculty of Science, Benha University, Benha 13518, Egypt"
+    affiliation: "Biotechnology Program, Department of Zoology, Faculty of Science, Benha University, Benha 13518, Egypt"
   - family-names: Seddek
     given-names: Mohamed Nour
     affiliation: "Department of Zoology, Faculty of Science, Benha University, Benha 13518, Egypt"
@@ -22,3 +29,4 @@ keywords:
   - meta-analysis
   - PRISMA 2020
   - SYRCLE
+  - GRADE

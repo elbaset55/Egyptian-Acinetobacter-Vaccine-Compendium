@@ -1,0 +1,188 @@
+{
+  "primary_k23": {
+    "k": 23,
+    "N": 598,
+    "vacc": "289/402 (71.9%)",
+    "ctrl": "13/196 (6.6%)",
+    "crude_survival_ratio": 10.84,
+    "DL_RR": 3.7891,
+    "DL_Wald_CI": [
+      2.6896,
+      5.338
+    ],
+    "HKSJ_CI": [
+      2.6366,
+      5.4454
+    ],
+    "PI_95": [
+      2.6339,
+      5.4509
+    ],
+    "Q": 21.3073,
+    "p_Q": 0.5018,
+    "I2_pct": 0.0,
+    "tau2": 0.0,
+    "RD_pp": 63.0,
+    "RD_HKSJ_CI_pp": [
+      54.29,
+      71.72
+    ],
+    "RD_I2_pct": 55.69,
+    "Mansouri_weight_pct": 45.68
+  },
+  "alternative_estimators_k23": {
+    "REML": {
+      "tau2": 0.3101,
+      "RR": 6.071,
+      "Wald_CI": [
+        3.6845,
+        10.0031
+      ],
+      "HKSJ_CI": [
+        3.5791,
+        10.2977
+      ]
+    },
+    "Sidik_Jonkman": {
+      "tau2": 0.1681,
+      "RR": 5.4059,
+      "Wald_CI": [
+        3.436,
+        8.5052
+      ],
+      "HKSJ_CI": [
+        3.3466,
+        8.7322
+      ]
+    },
+    "Fixed_effect_IV": {
+      "RR": 3.7891,
+      "CI": [
+        2.6896,
+        5.338
+      ]
+    },
+    "Mantel_Haenszel_corr": {
+      "RR": 6.2637,
+      "CI": [
+        4.2998,
+        9.1247
+      ]
+    },
+    "Mantel_Haenszel_uncorr": {
+      "RR": 10.0791,
+      "CI": [
+        6.0831,
+        16.7001
+      ]
+    }
+  },
+  "small_study_tests": {
+    "Egger": {
+      "intercept": 1.5937,
+      "se": 0.1037,
+      "t": 15.375,
+      "p": 6.674660824046441e-13
+    },
+    "peters_slope": 16.737,
+    "peters_t": 1.3303,
+    "peters_p": 0.1977,
+    "harbord_intercept": 0.9287,
+    "harbord_t": 0.7709,
+    "harbord_p": 0.4494
+  },
+  "sensitivities": {
+    "Zhu_excluded_k22": {
+      "k": 22,
+      "N": 574,
+      "RR_DL": 3.6931,
+      "HKSJ_CI": [
+        2.5598,
+        5.3281
+      ]
+    },
+    "Zhu_NS_only_ctrl_0_of_6": {
+      "k": 23,
+      "N": 592,
+      "RR_DL": 3.7546,
+      "Wald_CI": [
+        2.6654,
+        5.2889
+      ],
+      "HKSJ_CI": [
+        2.6128,
+        5.3953
+      ]
+    },
+    "Hagag_summed_controls_6_of_30": {
+      "k": 23,
+      "N": 618,
+      "RR_DL": 3.7944,
+      "Wald_CI": [
+        2.752,
+        5.2317
+      ],
+      "HKSJ_CI": [
+        2.7011,
+        5.3303
+      ]
+    },
+    "Mansouri_excluded_k22": {
+      "k": 22,
+      "N": 542,
+      "RR_DL": 6.5488,
+      "HKSJ_CI": [
+        3.9983,
+        10.7262
+      ]
+    },
+    "Mansouri_n8_per_group_sensitivity": {
+      "k": 23,
+      "N": 574,
+      "RR_DL": 4.3737,
+      "Wald_CI": [
+        2.9931,
+        6.3912
+      ],
+      "HKSJ_CI": [
+        2.9278,
+        6.5336
+      ]
+    },
+    "OmpW_all_3_units_incl_Zhu_peptide": {
+      "k": 3,
+      "surv": "31/34 (91.2%)",
+      "RR_DL": 7.2414,
+      "Wald_CI": [
+        2.2959,
+        22.8403
+      ]
+    },
+    "OmpW_full_length_only_excl_Zhu_peptide": {
+      "k": 2,
+      "surv": "22/22 (100.0%)",
+      "RR_DL": 5.8929,
+      "Wald_CI": [
+        1.6624,
+        20.8889
+      ]
+    },
+    "Behrouz_FliC_Omp22_as_Multivalent": {
+      "Multivalent_RR_DL": 4.0584,
+      "Multivalent_CI": [
+        2.328,
+        7.0751
+      ],
+      "Other_single_RR_DL": 3.4834,
+      "Other_single_CI": [
+        2.003,
+        6.0582
+      ]
+    },
+    "OmpA_Badmasti_split_control": {
+      "vacc": "5/7",
+      "ctrl_split": "0/2.3333 (1/3 of shared 0/7)",
+      "RR": 4.5833
+    }
+  }
+}

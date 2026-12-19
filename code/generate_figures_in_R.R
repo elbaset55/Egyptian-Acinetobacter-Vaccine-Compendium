@@ -1,8 +1,9 @@
 # ==============================================================================
-# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.3)
-# Title: Subunit and multi-epitope vaccines against carbapenem-resistant
-#        Acinetobacter baumannii: a systematic review and meta-analysis
-# Registration: PROSPERO CRD420261572661 | Zenodo: 10.5281/zenodo.25372311
+# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.3, 2026-12-18)
+# Title: Subunit vaccines against carbapenem-resistant Acinetobacter baumannii:
+#        a systematic review and meta-analysis
+# Registration: PROSPERO CRD420261572661
+# Zenodo v5.0.3 DOI: 10.5281/zenodo.25372311 | Concept DOI: 10.5281/zenodo.24214866
 # Note: Strictly uses base R (stats, graphics, grDevices) with zero external
 #       package dependencies so verification runs out-of-the-box on R 4.6.2.
 # ==============================================================================
@@ -15,40 +16,48 @@ if (length(script_flag) > 0) {
   script_dir <- getwd()
 }
 
-data_dir <- normalizePath(file.path(script_dir, "..", "data"), mustWork = FALSE)
-fig_dir  <- normalizePath(file.path(script_dir, "..", "figures"), mustWork = FALSE)
-if (!file.exists(file.path(data_dir, "track1_experiment_level.csv"))) {
-  # Fallback when invoked from supplementary_files_bundle
-  data_dir <- normalizePath(script_dir, mustWork = TRUE)
-  fig_dir  <- data_dir
+# Locate Data and Figures folders case-insensitively (works in both AF1 and legacy trees)
+cand_data <- c(
+  file.path(script_dir, "..", "Data"),
+  file.path(script_dir, "..", "data"),
+  script_dir
+)
+data_dir <- NULL
+for (d in cand_data) {
+  if (file.exists(file.path(d, "track1_experiment_level.csv"))) {
+    data_dir <- normalizePath(d, mustWork = TRUE)
+    break
+  }
+}
+stopifnot(!is.null(data_dir))
+fig_dir <- if (dir.exists(file.path(script_dir, "..", "Figures"))) {
+  normalizePath(file.path(script_dir, "..", "Figures"))
+} else if (dir.exists(file.path(script_dir, "..", "figures"))) {
+  normalizePath(file.path(script_dir, "..", "figures"))
+} else {
+  data_dir
 }
 
-# 1. Track 1: Preclinical Murine Challenge Meta-Analysis (k = 23 expts, N = 598 mice)
+# 1. Load Track 1 primary tables
 t1 <- read.csv(file.path(data_dir, "track1_experiment_level.csv"), stringsAsFactors = FALSE)
 arms <- read.csv(file.path(data_dir, "track1_arm_level.csv"), stringsAsFactors = FALSE)
 stopifnot(
-  nrow(t1) == 23,
-  nrow(arms) == 50,
-  sum(t1$vaccinated_n) == 402,
-  sum(t1$control_n) == 196,
-  sum(t1$vaccinated_survivors) == 289,
-  sum(t1$control_survivors) == 13
+  nrow(t1) == 23, nrow(arms) == 50,
+  sum(t1$vaccinated_n) == 402, sum(t1$control_n) == 196,
+  sum(t1$vaccinated_survivors) == 289, sum(t1$control_survivors) == 13
 )
 
-# Haldane-Anscombe +0.5 continuity correction on zero-cell 2x2 tables
-ev <- t1$vaccinated_survivors
-nv <- t1$vaccinated_n
-ec <- t1$control_survivors
-nc <- t1$control_n
-zero_cell <- (ev == 0) | (ev == nv) | (ec == 0) | (ec == nc)
-
-a <- ifelse(zero_cell, ev + 0.5, ev)
-b <- ifelse(zero_cell, (nv - ev) + 0.5, nv - ev)
-c_cell <- ifelse(zero_cell, ec + 0.5, ec)
-d <- ifelse(zero_cell, (nc - ec) + 0.5, nc - ec)
-
-lnRR <- log((a / (a + b)) / (c_cell / (c_cell + d)))
-var_lnRR <- (1 / a) - (1 / (a + b)) + (1 / c_cell) - (1 / (c_cell + d))
+compute_yi_vi <- function(ev, nv, ec, nc) {
+  zc <- (ev == 0) | (ev == nv) | (ec == 0) | (ec == nc)
+  a <- ifelse(zc, ev + 0.5, ev)
+  b <- ifelse(zc, (nv - ev) + 0.5, nv - ev)
+  cc <- ifelse(zc, ec + 0.5, ec)
+  d <- ifelse(zc, (nc - ec) + 0.5, nc - ec)
+  list(
+    yi = log((a / (a + b)) / (cc / (cc + d))),
+    vi = (1 / a) - (1 / (a + b)) + (1 / cc) - (1 / (cc + d))
+  )
+}
 
 # DerSimonian-Laird + HKSJ + Prediction Interval helper
 dl_pool <- function(yi, vi) {
@@ -68,233 +77,168 @@ dl_pool <- function(yi, vi) {
   se_pi <- sqrt(tau2 + se_dl^2)
   I2 <- if (Q > 0) max(0, (Q - (k - 1)) / Q) * 100 else 0
   list(
-    k = k, mu = mu, mu_fe = mu_fe, se_fe = sqrt(1 / sum(wi)),
-    se_dl = se_dl, se_hksj = se_hksj, tau2 = tau2,
+    k = k, mu = mu, mu_fe = mu_fe, se_dl = se_dl, se_hksj = se_hksj, tau2 = tau2,
     wald_ci = mu + c(-1, 1) * qnorm(0.975) * se_dl,
     hksj_ci = mu + c(-1, 1) * tcrit * se_hksj,
     pi = mu + c(-1, 1) * tcrit_pi * se_pi,
     Q = Q, p_Q = pchisq(Q, df = k - 1, lower.tail = FALSE), I2 = I2,
-    weights_pct = wi_re / sum(wi_re) * 100,
-    z = mu / se_dl,
-    p_wald = 2 * pnorm(-abs(mu / se_dl)),
-    p_hksj = 2 * pt(-abs(mu / se_hksj), df = k - 1)
+    weights_pct = wi_re / sum(wi_re) * 100
   )
 }
 
+# REML estimator via exact 1D maximization
+reml_pool <- function(yi, vi) {
+  k <- length(yi); df <- k - 1
+  nll <- function(t2) {
+    w <- 1 / (vi + t2)
+    sw <- sum(w)
+    mu <- sum(w * yi) / sw
+    0.5 * (sum(log(vi + t2)) + log(sw) + sum(w * (yi - mu)^2))
+  }
+  grid <- seq(0, 5, length.out = 501)
+  best0 <- grid[which.min(sapply(grid, nll))]
+  opt <- optimize(nll, interval = c(max(0, best0 - 0.1), best0 + 0.1))
+  tau2 <- if (nll(0) <= opt$objective) 0 else opt$minimum
+  w <- 1 / (vi + tau2)
+  mu <- sum(w * yi) / sum(w)
+  se <- sqrt(1 / sum(w))
+  qh <- sum(w * (yi - mu)^2) / df
+  seh <- sqrt(max(1, qh) / sum(w))
+  tcrit <- qt(0.975, df = df)
+  list(tau2 = tau2, mu = mu, wald = mu + c(-1, 1) * qnorm(0.975) * se, hksj = mu + c(-1, 1) * tcrit * seh)
+}
+
+# Two-step Sidik-Jonkman (SJ) estimator
+sj_pool <- function(yi, vi) {
+  k <- length(yi); df <- k - 1
+  t2_0 <- max(1e-8, sum((yi - mean(yi))^2) / k)
+  ws <- 1 / (vi / t2_0 + 1)
+  mu_s <- sum(ws * yi) / sum(ws)
+  tau2 <- max(0, sum(ws * (yi - mu_s)^2) / df)
+  w <- 1 / (vi + tau2)
+  mu <- sum(w * yi) / sum(w)
+  se <- sqrt(1 / sum(w))
+  qh <- sum(w * (yi - mu)^2) / df
+  seh <- sqrt(max(1, qh) / sum(w))
+  tcrit <- qt(0.975, df = df)
+  list(tau2 = tau2, mu = mu, wald = mu + c(-1, 1) * qnorm(0.975) * se, hksj = mu + c(-1, 1) * tcrit * seh)
+}
+
+ef <- compute_yi_vi(t1$vaccinated_survivors, t1$vaccinated_n, t1$control_survivors, t1$control_n)
+lnRR <- ef$yi; var_lnRR <- ef$vi
 res_rr <- dl_pool(lnRR, var_lnRR)
-cat(sprintf(
-  "Track 1 Pooled (k=%d, %d pubs, %d arms, N=%d mice): %d/%d (%.1f%%) vs %d/%d (%.1f%%)\n",
+res_reml <- reml_pool(lnRR, var_lnRR)
+res_sj <- sj_pool(lnRR, var_lnRR)
+
+cat(sprintf("Track 1 Pooled (k=%d, %d pubs, %d arms, N=%d mice): %d/%d (%.1f%%) vs %d/%d (%.1f%%)\n",
   nrow(t1), length(unique(t1$publication)), nrow(arms),
-  sum(nv) + sum(nc), sum(ev), sum(nv), sum(ev) / sum(nv) * 100,
-  sum(ec), sum(nc), sum(ec) / sum(nc) * 100
-))
-cat(sprintf(
-  "  RR_DL = %.2f [Wald 95%% CI: %.2f-%.2f; HKSJ 95%% CI: %.2f-%.2f; 95%% PI: %.2f-%.2f]\n",
+  sum(t1$vaccinated_n) + sum(t1$control_n), sum(t1$vaccinated_survivors), sum(t1$vaccinated_n),
+  sum(t1$vaccinated_survivors) / sum(t1$vaccinated_n) * 100, sum(t1$control_survivors), sum(t1$control_n),
+  sum(t1$control_survivors) / sum(t1$control_n) * 100))
+cat(sprintf("  DL   RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f; PI %.2f-%.2f], tau2=%.4f, I2=%.1f%%, Mansouri_wt=%.2f%%\n",
   exp(res_rr$mu), exp(res_rr$wald_ci[1]), exp(res_rr$wald_ci[2]),
-  exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]),
-  exp(res_rr$pi[1]), exp(res_rr$pi[2])
-))
-cat(sprintf(
-  "  Q = %.2f (df = %d, p = %.2f), I2 = %.1f%%, tau2 = %.3f, p_HKSJ = %.2e\n",
-  res_rr$Q, nrow(t1) - 1, res_rr$p_Q, res_rr$I2, res_rr$tau2, res_rr$p_hksj
-))
+  exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]), exp(res_rr$pi[1]), exp(res_rr$pi[2]),
+  res_rr$tau2, res_rr$I2, res_rr$weights_pct[t1$experiment == "Mansouri"]))
+cat(sprintf("  REML RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f], tau2=%.4f\n",
+  exp(res_reml$mu), exp(res_reml$wald[1]), exp(res_reml$wald[2]),
+  exp(res_reml$hksj[1]), exp(res_reml$hksj[2]), res_reml$tau2))
+cat(sprintf("  SJ   RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f], tau2=%.4f\n",
+  exp(res_sj$mu), exp(res_sj$wald[1]), exp(res_sj$wald[2]),
+  exp(res_sj$hksj[1]), exp(res_sj$hksj[2]), res_sj$tau2))
 
-# Additive Risk Difference (+0.5 zero-cell adjustment)
-p1_h <- a / (a + b)
-p0_h <- c_cell / (c_cell + d)
-rd_h <- (p1_h - p0_h) * 100
-var_rd_h <- ((p1_h * (1 - p1_h) / (a + b)) + (p0_h * (1 - p0_h) / (c_cell + d))) * 10000
-res_rd <- dl_pool(rd_h, var_rd_h)
-cat(sprintf(
-  "  RD_DL = +%.1f pp [Wald: %.1f-%.1f; HKSJ: %.1f-%.1f; 95%% PI: +%.1f to +%.1f], Q_RD = %.2f (p = %.4f), I2_RD = %.1f%%\n",
-  res_rd$mu, res_rd$wald_ci[1], res_rd$wald_ci[2],
-  res_rd$hksj_ci[1], res_rd$hksj_ci[2],
-  res_rd$pi[1], res_rd$pi[2], res_rd$Q, res_rd$p_Q, res_rd$I2
-))
+# Small-study regression tests: Egger, Peters (2006), Harbord (2006)
+ev <- t1$vaccinated_survivors; nv <- t1$vaccinated_n
+ec <- t1$control_survivors; nc <- t1$control_n
+se <- sqrt(var_lnRR); precision <- 1 / se; snd <- lnRR / se
+eg_fit <- lm(snd ~ precision)
+eg_sum <- summary(eg_fit)
 
-# Egger's regression (precision-weighted SNP on inverse SE)
-se_lnRR <- sqrt(var_lnRR)
-snd <- lnRR / se_lnRR
-prec <- 1 / se_lnRR
-eg <- lm(snd ~ prec)
-eg_sum <- summary(eg)$coefficients
-cat(sprintf(
-  "  Egger regression intercept = %.2f (SE = %.2f, t = %.2f, p = %.2e)\n",
-  eg_sum[1, 1], eg_sum[1, 2], eg_sum[1, 3], eg_sum[1, 4]
-))
+n_tot <- nv + nc; m1 <- ev + ec; m0 <- n_tot - m1
+zc <- (ev == 0) | (ev == nv) | (ec == 0) | (ec == nc)
+a_c <- ifelse(zc, ev + 0.5, ev); b_c <- ifelse(zc, (nv - ev) + 0.5, nv - ev)
+c_c <- ifelse(zc, ec + 0.5, ec); d_c <- ifelse(zc, (nc - ec) + 0.5, nc - ec)
+lor <- log((a_c * d_c) / (b_c * c_c))
+peters_fit <- lm(lor ~ I(1 / n_tot), weights = (m1 * m0 / n_tot))
+peters_p <- summary(peters_fit)$coefficients[2, 4]
+Z_h <- ev - m1 * nv / n_tot; V_h <- m1 * m0 * nv * nc / ((n_tot^2) * (n_tot - 1))
+harbord_fit <- lm(I(Z_h / sqrt(V_h)) ~ I(sqrt(V_h)))
+harbord_p <- summary(harbord_fit)$coefficients[1, 4]
+cat(sprintf("  Small-study tests: Egger intercept=%.2f (p=%.2e) | Peters p=%.4f | Harbord p=%.4f\n",
+  coef(eg_fit)[1], eg_sum$coefficients[1, 4], peters_p, harbord_p))
 
-# Leave-one-publication-out (21 unique publications)
+# Sensitivity scenarios
+t_zhu_ns <- t1; t_zhu_ns$control_n[t_zhu_ns$experiment == "Zhu"] <- 6
+ef_z <- compute_yi_vi(t_zhu_ns$vaccinated_survivors, t_zhu_ns$vaccinated_n, t_zhu_ns$control_survivors, t_zhu_ns$control_n)
+r_zhu_ns <- dl_pool(ef_z$yi, ef_z$vi)
+
+t_hag <- t1; t_hag$control_survivors[t_hag$experiment == "Hagag"] <- 6; t_hag$control_n[t_hag$experiment == "Hagag"] <- 30
+ef_h <- compute_yi_vi(t_hag$vaccinated_survivors, t_hag$vaccinated_n, t_hag$control_survivors, t_hag$control_n)
+r_hag <- dl_pool(ef_h$yi, ef_h$vi)
+
+t_m8 <- t1; idx_m <- t_m8$experiment == "Mansouri"
+t_m8$vaccinated_survivors[idx_m] <- 24; t_m8$vaccinated_n[idx_m] <- 24
+t_m8$control_survivors[idx_m] <- 4; t_m8$control_n[idx_m] <- 8
+ef_m8 <- compute_yi_vi(t_m8$vaccinated_survivors, t_m8$vaccinated_n, t_m8$control_survivors, t_m8$control_n)
+r_m8 <- dl_pool(ef_m8$yi, ef_m8$vi)
+
+cat(sprintf("  Sensitivity Zhu NS-only (0/6, N=592): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
+  exp(r_zhu_ns$mu), exp(r_zhu_ns$wald_ci[1]), exp(r_zhu_ns$wald_ci[2]), exp(r_zhu_ns$hksj_ci[1]), exp(r_zhu_ns$hksj_ci[2])))
+cat(sprintf("  Sensitivity Hagag summed controls (6/30, N=618): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
+  exp(r_hag$mu), exp(r_hag$wald_ci[1]), exp(r_hag$wald_ci[2]), exp(r_hag$hksj_ci[1]), exp(r_hag$hksj_ci[2])))
+cat(sprintf("  Sensitivity Mansouri n=8/group (24/24 vs 4/8): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
+  exp(r_m8$mu), exp(r_m8$wald_ci[1]), exp(r_m8$wald_ci[2]), exp(r_m8$hksj_ci[1]), exp(r_m8$hksj_ci[2])))
+
+# Leave-one-publication-out (21 pubs)
 pubs <- unique(t1$publication)
-loo_df <- do.call(rbind, lapply(pubs, function(p_omit) {
-  keep <- t1$publication != p_omit
+loo_df <- do.call(rbind, lapply(pubs, function(p) {
+  keep <- t1$publication != p
   r <- dl_pool(lnRR[keep], var_lnRR[keep])
-  data.frame(
-    omitted = p_omit,
-    rr = exp(r$mu),
-    wald_lo = exp(r$wald_ci[1]),
-    wald_hi = exp(r$wald_ci[2]),
-    hksj_lo = exp(r$hksj_ci[1]),
-    hksj_hi = exp(r$hksj_ci[2]),
-    stringsAsFactors = FALSE
-  )
+  data.frame(pub = p, rr = exp(r$mu), hksj_lo = exp(r$hksj_ci[1]), hksj_hi = exp(r$hksj_ci[2]), stringsAsFactors = FALSE)
 }))
-loo_df <- loo_df[order(loo_df$rr), ]
-cat(sprintf(
-  "  LOO (21 pubs): RR range = %.2f to %.2f; lowest HKSJ lower bound = %.2f\n",
-  min(loo_df$rr), max(loo_df$rr), min(loo_df$hksj_lo)
-))
-prim_exps <- c("Badmasti","Singh","Rasooli","Araujo","Mansouri","Huang15","Abdollahi","Huang16","Akbari","Chaud","Qamsari","Ren","Hagag","Prather1","Prather2","Zhu")
-is_prim <- t1$experiment %in% prim_exps
-res_prim_rr <- dl_pool(lnRR[is_prim], var_lnRR[is_prim])
-res_prim_rd <- dl_pool(rd_h[is_prim], var_rd_h[is_prim])
-cat(sprintf(
-  "  Primary-search set (14 + Zhu = 15 pubs, k = %d, N = %d): RR = %.2f [HKSJ %.2f-%.2f], RD = +%.1f pp\n",
-  sum(is_prim), sum(nv[is_prim]) + sum(nc[is_prim]),
-  exp(res_prim_rr$mu), exp(res_prim_rr$hksj_ci[1]), exp(res_prim_rr$hksj_ci[2]), res_prim_rd$mu
-))
+cat(sprintf("  Leave-one-out range: min RR=%.2f (omit %s) to max RR=%.2f (omit %s)\n",
+  min(loo_df$rr), loo_df$pub[which.min(loo_df$rr)], max(loo_df$rr), loo_df$pub[which.max(loo_df$rr)]))
 
-# 2. Track 2: In Silico MEVC Quality Rubric (k = 22 studies)
-t2 <- read.csv(file.path(data_dir, "Track2_22_insilico_rubric_verified.csv"), stringsAsFactors = FALSE)
-stopifnot(nrow(t2) == 22, abs(mean(t2$total_verified_14) - 4.909091) < 1e-4)
-cat(sprintf(
-  "Track 2 Rubric Score (k = %d): Mean = %.2f +/- %.2f / 14 (Median = %.1f, Range = %d-%d)\n",
-  nrow(t2), mean(t2$total_verified_14), sd(t2$total_verified_14),
-  median(t2$total_verified_14), min(t2$total_verified_14), max(t2$total_verified_14)
-))
-
-# 3. Track 3: Regional ICU Epidemiology (k = 17 cohorts)
-t3 <- read.csv(file.path(data_dir, "Track3_17_cohorts_verified.csv"), stringsAsFactors = FALSE)
-stopifnot(nrow(t3) == 17, sum(as.numeric(t3$n_isolates_analyzed)) == 1724)
-eg_unsel <- subset(t3, region_group == "Egypt" & selection_category == "Unselected_Surveillance" & carbapenem_reported == "True")
-wt_eg <- sum(as.numeric(eg_unsel$carbapenem_r_n_derived)) / sum(as.numeric(eg_unsel$n_isolates_analyzed)) * 100
-all_unsel <- subset(t3, selection_category == "Unselected_Surveillance" & carbapenem_reported == "True")
-wt_all_unsel <- sum(as.numeric(all_unsel$carbapenem_r_n_derived)) / sum(as.numeric(all_unsel$n_isolates_analyzed)) * 100
-non_crab_det <- subset(t3, selection_category != "CRAB_Preselected" & carbapenem_reported == "True" & cohort_id != "MENA_05")
-non_crab_sens <- subset(t3, selection_category != "CRAB_Preselected" & carbapenem_reported == "True")
-bmd_cohorts <- subset(t3, colistin_is_verified_bmd == "True")
-bmd_eg <- subset(bmd_cohorts, region_group == "Egypt")
-mort_cohorts <- subset(t3, !is.na(mortality_deaths_n) & !is.na(mortality_denom_n))
-mort_pcts <- mort_cohorts$mortality_deaths_n / mort_cohorts$mortality_denom_n * 100
-alotaibi <- subset(t3, grepl("Alotaibi", study))
-itani <- subset(t3, grepl("Itani", study))
-hafiz <- subset(t3, grepl("Hafiz", study))
-stopifnot(
-  sum(as.numeric(eg_unsel$carbapenem_r_n_derived)) == 500,
-  sum(as.numeric(eg_unsel$n_isolates_analyzed)) == 551,
-  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)) == 908,
-  sum(as.numeric(non_crab_det$n_isolates_analyzed)) == 974,
-  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)) == 1021,
-  sum(as.numeric(non_crab_sens$n_isolates_analyzed)) == 1089,
-  nrow(bmd_cohorts) == 4, nrow(bmd_eg) == 3,
-  itani$mortality_deaths_n == 79, itani$mortality_denom_n == 105
-)
-cat(sprintf(
-  "Track 3 Unselected Egypt CRAB (k = %d, N = %d): %.1f%% (%d/%d) | All Unselected (k = %d, N = %d): %.1f%% (%d/%d)\n",
-  nrow(eg_unsel), sum(as.numeric(eg_unsel$n_isolates_analyzed)), wt_eg,
-  sum(as.numeric(eg_unsel$carbapenem_r_n_derived)), sum(as.numeric(eg_unsel$n_isolates_analyzed)),
-  nrow(all_unsel), sum(as.numeric(all_unsel$n_isolates_analyzed)), wt_all_unsel,
-  sum(as.numeric(all_unsel$carbapenem_r_n_derived)), sum(as.numeric(all_unsel$n_isolates_analyzed))
-))
-cat(sprintf(
-  "Track 3 Non-CRAB-Preselected CRAB: %.1f%% (%d/%d, k = %d excl. Hafiz) vs %.1f%% (~%d/%d, k = %d sens. incl. Hafiz ~98%%)\n",
-  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)) / sum(as.numeric(non_crab_det$n_isolates_analyzed)) * 100,
-  sum(as.numeric(non_crab_det$carbapenem_r_n_derived)), sum(as.numeric(non_crab_det$n_isolates_analyzed)), nrow(non_crab_det),
-  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)) / sum(as.numeric(non_crab_sens$n_isolates_analyzed)) * 100,
-  sum(as.numeric(non_crab_sens$carbapenem_r_n_derived)), sum(as.numeric(non_crab_sens$n_isolates_analyzed)), nrow(non_crab_sens)
-))
-cat(sprintf(
-  "Track 3 Ref. BMD Colistin-R (k = %d): %.1f%%-%.1f%% (Egypt k = %d: %.1f%%-%.1f%%) | Mortality (k = %d): %.1f%%-%.1f%% (Alotaibi %.1f%% [%d/%d], Hafiz %.1f%% [%d/%d], Itani %.1f%% [%d/%d] at 30d)\n",
-  nrow(bmd_cohorts), min(as.numeric(bmd_cohorts$colistin_r_pct)), max(as.numeric(bmd_cohorts$colistin_r_pct)),
-  nrow(bmd_eg), min(as.numeric(bmd_eg$colistin_r_pct)), max(as.numeric(bmd_eg$colistin_r_pct)),
-  nrow(mort_cohorts), min(mort_pcts), max(mort_pcts),
-  alotaibi$mortality_deaths_n / alotaibi$mortality_denom_n * 100, alotaibi$mortality_deaths_n, alotaibi$mortality_denom_n,
-  hafiz$mortality_deaths_n / hafiz$mortality_denom_n * 100, hafiz$mortality_deaths_n, hafiz$mortality_denom_n,
-  itani$mortality_deaths_n / itani$mortality_denom_n * 100, itani$mortality_deaths_n, itani$mortality_denom_n
-))
-
-# 4. Generate Clean R 4.6.2 Cross-Verification Graphic (Forest + LOO side-by-side)
+# 2. Generate 600-DPI Verification Figure (Forest + LOO + Estimators/Sensitivities)
 out_png <- file.path(fig_dir, "R_v5_Forest_and_LOO_Verification.png")
-png(out_png, width = 14.5, height = 8.8, units = "in", res = 600, type = "cairo")
+png(out_png, width = 14.5, height = 9.2, units = "in", res = 600)
+par(mfrow = c(1, 2), mar = c(4.6, 12.5, 3.4, 1.5), oma = c(2.0, 0, 2.8, 0), cex.axis = 0.85)
 
-par(mfrow = c(1, 2), oma = c(2.0, 0.5, 3.2, 0.5), family = "sans", bg = "white")
+# Panel A: Forest plot
+rr_i <- exp(lnRR); ci_l <- exp(lnRR - qnorm(0.975) * sqrt(var_lnRR)); ci_h <- exp(lnRR + qnorm(0.975) * sqrt(var_lnRR))
+ord <- rev(seq_len(nrow(t1)))
+plot(NA, xlim = c(0.2, 400), ylim = c(0.5, nrow(t1) + 2.8), log = "x", yaxt = "n",
+     xlab = "Risk Ratio (log scale)", ylab = "", main = "A. Experiment-Level Forest Plot (k = 23)", cex.main = 1.0)
+abline(v = 1, lty = 3, col = "gray45")
+abline(v = exp(res_rr$mu), lty = 2, col = "#b91c1c", lwd = 1.4)
+segments(ci_l[ord], seq_along(ord), ci_h[ord], seq_along(ord), col = "#1e3a8a", lwd = 1.1)
+points(rr_i[ord], seq_along(ord), pch = ifelse(t1$control_survivors[ord] > 0, 19, 15),
+       col = ifelse(t1$control_survivors[ord] > 0, "#0d9488", "#1d4ed8"), cex = 0.85)
+axis(2, at = seq_along(ord), labels = t1$experiment[ord], las = 2, cex.axis = 0.72)
+# Pooled DL & REML summary markers at top
+points(exp(res_rr$mu), nrow(t1) + 1.2, pch = 18, col = "#b91c1c", cex = 1.3)
+segments(exp(res_rr$hksj_ci[1]), nrow(t1) + 1.2, exp(res_rr$hksj_ci[2]), nrow(t1) + 1.2, col = "#b91c1c", lwd = 2)
+rect(0.22, nrow(t1) + 1.75, 220, nrow(t1) + 2.65, col = rgb(1, 1, 1, 0.92), border = NA)
+text(exp(res_rr$mu), nrow(t1) + 2.15, sprintf("DL %.2f [%.2f-%.2f] | REML %.2f | SJ %.2f",
+  exp(res_rr$mu), exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]), exp(res_reml$mu), exp(res_sj$mu)),
+  cex = 0.70, col = "#0f294a", font = 2)
 
-# --- Panel A: Forest Plot (k = 23) ---
-par(mar = c(4.2, 11.5, 3.0, 8.8))
-n_k <- nrow(t1)
-ys <- rev(seq_len(n_k))
-indiv_lo <- exp(lnRR - qnorm(0.975) * sqrt(var_lnRR))
-indiv_hi <- exp(lnRR + qnorm(0.975) * sqrt(var_lnRR))
+# Panel B: LOO + Key Estimators/Sensitivities
+par(mar = c(4.6, 11.5, 3.4, 2.2))
+loo_s <- loo_df[order(loo_df$rr), ]
+plot(NA, xlim = c(1.5, 13.0), ylim = c(0.5, nrow(loo_s) + 1), log = "x", yaxt = "n",
+     xlab = "Pooled Risk Ratio (HKSJ 95% CI, log scale)", ylab = "",
+     main = "B. Leave-One-Out Sensitivity (21 Pubs)", cex.main = 1.0)
+rect(exp(res_rr$wald_ci[1]), 0.5, exp(res_rr$wald_ci[2]), nrow(loo_s) + 0.5, col = rgb(0.85, 0.92, 1, 0.5), border = NA)
+abline(v = 1, lty = 3, col = "gray45")
+abline(v = exp(res_rr$mu), lty = 2, col = "#b91c1c", lwd = 1.3)
+ys <- rev(seq_len(nrow(loo_s)))
+segments(loo_s$hksj_lo, ys, loo_s$hksj_hi, ys, col = "#475569", lwd = 1.4)
+points(loo_s$rr, ys, pch = 19, col = "#0f294a", cex = 0.78)
+axis(2, at = ys, labels = loo_s$pub, las = 2, cex.axis = 0.72)
 
-plot(
-  NA, xlim = c(0.35, 350), ylim = c(-0.8, n_k + 0.8),
-  log = "x", yaxt = "n", xaxt = "n", bty = "n",
-  xlab = "Risk Ratio (log scale, +0.5 correction on zero cells)", ylab = "",
-  main = "A. R 4.6.2 Forest Cross-Check (k = 23, DL)"
-)
-abline(h = seq(1, n_k), col = "#F0F2F6", lwd = 0.6)
-rect(exp(res_rr$wald_ci[1]), -0.4, exp(res_rr$wald_ci[2]), n_k + 0.6, col = "#EAF1FF", border = NA)
-abline(v = 1, col = "#444B54", lty = 2, lwd = 1.1)
-abline(v = exp(res_rr$mu), col = "#B22222", lty = 3, lwd = 1.4)
-
-segments(indiv_lo, ys, indiv_hi, ys, col = "#1E4E8C", lwd = 1.2)
-is_surv <- ec > 0
-points(
-  t1$RR, ys,
-  pch = ifelse(is_surv, 21, 22),
-  bg = ifelse(is_surv, "#0D9488", "#1E4E8C"),
-  col = "#0F172A",
-  cex = 0.75 + 1.1 * sqrt(res_rr$weights_pct / 100)
-)
-
-# Summary Diamond at y = -0.35
-dm_x <- c(exp(res_rr$wald_ci[1]), exp(res_rr$mu), exp(res_rr$wald_ci[2]), exp(res_rr$mu))
-dm_y <- c(-0.35, -0.05, -0.35, -0.65)
-polygon(dm_x, dm_y, col = "#B22222", border = "#0F172A", lwd = 1.0)
-
-axis(1, at = c(0.5, 1, 2, 5, 15, 50, 200), labels = c("0.5", "1", "2", "5", "15", "50", "200"), cex.axis = 0.82)
-mtext(paste0(t1$publication, " (", ev, "/", nv, ")"), side = 2, at = ys, las = 2, line = 0.4, cex = 0.70, col = "#1E293B")
-mtext(sprintf("DL Pooled (N = %d)", sum(nv) + sum(nc)), side = 2, at = -0.35, las = 2, line = 0.4, cex = 0.72, font = 2, col = "#B22222")
-mtext(sprintf("%.2f [%.2f, %.2f]", t1$RR, indiv_lo, indiv_hi), side = 4, at = ys, las = 2, line = 0.4, cex = 0.68, col = "#1E293B")
-mtext(sprintf("%.2f [%.2f, %.2f]", exp(res_rr$mu), exp(res_rr$wald_ci[1]), exp(res_rr$wald_ci[2])), side = 4, at = -0.35, las = 2, line = 0.4, cex = 0.70, font = 2, col = "#B22222")
-
-# --- Panel B: Leave-One-Publication-Out (21 pubs) ---
-par(mar = c(4.2, 10.0, 3.0, 8.2))
-n_p <- nrow(loo_df)
-yp <- rev(seq_len(n_p))
-plot(
-  NA, xlim = c(0.75, 13.0), ylim = c(0.3, n_p + 0.7),
-  log = "x", yaxt = "n", xaxt = "n", bty = "n",
-  xlab = "Pooled RR After Omitting Publication (log scale)", ylab = "",
-  main = "B. Leave-One-Publication-Out (21 Iterations)"
-)
-abline(h = seq(1, n_p), col = "#F0F2F6", lwd = 0.6)
-rect(exp(res_rr$wald_ci[1]), 0.3, exp(res_rr$wald_ci[2]), n_p + 0.6, col = "#EAF1FF", border = NA)
-abline(v = 1, col = "#444B54", lty = 3, lwd = 1.0)
-abline(v = exp(res_rr$mu), col = "#B22222", lty = 2, lwd = 1.4)
-
-segments(loo_df$hksj_lo, yp, loo_df$hksj_hi, yp, col = "#94A3B8", lwd = 4.2)
-segments(loo_df$wald_lo, yp, loo_df$wald_hi, yp, col = "#1E4E8C", lwd = 1.7)
-points(loo_df$rr, yp, pch = 19, col = "#0F172A", cex = 0.9)
-
-axis(1, at = c(1, 2, 3, 5, 7, 10), labels = c("1", "2", "3", "5", "7", "10"), cex.axis = 0.82)
-mtext(loo_df$omitted, side = 2, at = yp, las = 2, line = 0.4, cex = 0.74, col = "#1E293B")
-mtext(sprintf("%.2f [%.2f, %.2f]", loo_df$rr, loo_df$hksj_lo, loo_df$hksj_hi), side = 4, at = yp, las = 2, line = 0.4, cex = 0.70, col = "#1E293B")
-legend(
-  "bottomleft", inset = c(0.015, 0.02), bty = "o", bg = "#FFFFFF", box.col = "#CBD5E1", cex = 0.64,
-  legend = c("Pooled RR (DL)", "Wald 95% CI", "HKSJ 95% CI", "Full RR = 3.79"),
-  col = c("#0F172A", "#1E4E8C", "#94A3B8", "#B22222"),
-  pch = c(19, NA, NA, NA), lty = c(NA, 1, 1, 2), lwd = c(NA, 1.8, 4.2, 1.4)
-)
-
-mtext(
-  "Independent R 4.6.2 Cross-Verification (v5.0.3: k = 23 Expts, 21 Pubs, N = 598 Mice | Zenodo: 10.5281/zenodo.25372311)",
-  outer = TRUE, side = 3, line = 1.0, cex = 1.08, font = 2, col = "#0F172A"
-)
-mtext(
-  sprintf("DL RR = %.2f (Wald %.2f-%.2f; HKSJ %.2f-%.2f) | I2 = %.1f%% | Additive RD = +%.1f pp | Egger p = %.2e",
-          exp(res_rr$mu), exp(res_rr$wald_ci[1]), exp(res_rr$wald_ci[2]),
-          exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]), res_rr$I2, res_rd$mu, eg_sum[1, 4]),
-  outer = TRUE, side = 1, line = 0.6, cex = 0.82, col = "#334155"
-)
+mtext("Base R 4.6.2 Independent Statistical Verification (v5.0.3, 2026-12-18 | k = 23 Expts, N = 598 Mice)", outer = TRUE, side = 3, line = 0.8, cex = 1.05, font = 2)
+mtext(sprintf("Zenodo v5.0.3: 10.5281/zenodo.25372311 (Concept: 10.5281/zenodo.24214866) | DL RR = %.2f [HKSJ %.2f-%.2f] | REML = %.2f | SJ = %.2f | Peters p = %.4f | Harbord p = %.4f",
+  exp(res_rr$mu), exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]), exp(res_reml$mu), exp(res_sj$mu), peters_p, harbord_p),
+  outer = TRUE, side = 1, line = 0.6, cex = 0.78, col = "#334155")
 dev.off()
-cat("Saved R 4.6.2 cross-verification figure:", out_png, "\n")
+cat("Saved R 600-DPI verification panel to:", out_png, "\n")

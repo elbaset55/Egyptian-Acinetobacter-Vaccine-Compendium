@@ -5,9 +5,9 @@ Badmasti,Badmasti 2015,IP,Alum,AbOmpA+Bap,Multivalent,7,7,0,7,no
 Singh,Singh 2017,IN,Alum,rBamA,BamA/Oma87,8,10,0,10,no
 Rasooli,Rasooli 2020,IP,Freund,rOma87,BamA/Oma87,8,8,0,6,yes
 Araujo,Araujo 2021,IP,Alum,IB-rBamA,BamA/Oma87,7,10,3,10,no
-Mansouri,Mansouri 2023,IP,Freund,Oma87,BamA/Oma87,14,14,7,14,no
-Mansouri,Mansouri 2023,IP,Freund,Bap,Other,14,14,7,14,no
-Mansouri,Mansouri 2023,IP,Freund,Oma87+Bap,Multivalent,14,14,7,14,no
+Mansouri,Mansouri 2023,IP,Freund,Oma87,BamA/Oma87,14,14,7,14,pct_only_14_per_group_with_24h_48h_sacrifices
+Mansouri,Mansouri 2023,IP,Freund,Bap,Other,14,14,7,14,pct_only_14_per_group_with_24h_48h_sacrifices
+Mansouri,Mansouri 2023,IP,Freund,Oma87+Bap,Multivalent,14,14,7,14,pct_only_14_per_group_with_24h_48h_sacrifices
 Huang15,Huang 2015,IP,Alum,Trx-OmpW,OmpW,6,6,1,6,no
 Abdollahi,Abdollahi 2023,IN,Freund,OmpW2,OmpW,8,8,0,8,yes
 Abdollahi,Abdollahi 2023,IN,Freund,OmpW2 ep1+3,OmpW,8,8,0,8,yes

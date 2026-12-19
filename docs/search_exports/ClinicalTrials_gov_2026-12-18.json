@@ -1,0 +1,11 @@
+{
+  "retrieved_utc": "2026-12-18",
+  "queries": {
+    "cond_Acinetobacter_baumannii_term_vaccine": {
+      "studies": []
+    },
+    "term_Acinetobacter_baumannii_AND_vaccine": {
+      "studies": []
+    }
+  }
+}
