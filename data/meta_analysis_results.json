@@ -1,5 +1,5 @@
 {
- "description": "Track 1 (murine challenge) pooled results, v5.0.3 (2026-12-18; JTM forensic audit; Zenodo DOI 10.5281/zenodo.25372311, Concept DOI 10.5281/zenodo.24214866). k=23 is the current analysis; k=22 is the previous version without Zhu 2025. Effects: DerSimonian-Laird random effects on ln(RR), Haldane-Anscombe +0.5 for zero cells; HKSJ intervals use max(1,q) and t(k-1). Reproduce with compute_track1_v5.py (see meta_analysis_results_extended.json for REML, Sidik-Jonkman, Peters, Harbord, and denominator sensitivities).",
+ "description": "Track 1 (murine challenge) pooled results, v5.0.4 (2026-12-19; JTM peer-review audit; Zenodo DOI 10.5281/zenodo.25405372, Concept DOI 10.5281/zenodo.24214866). k=23 is the current analysis; k=22 is the previous version without Zhu 2025. Effects: DerSimonian-Laird random effects on ln(RR), Haldane-Anscombe +0.5 for zero cells; HKSJ intervals use max(1,q) and t(k-1). Reproduce with compute_track1_v5.py (see meta_analysis_results_extended.json for REML, Sidik-Jonkman, Peters, Harbord, and denominator sensitivities).",
  "k23": {
   "k": 23,
   "publications": 21,

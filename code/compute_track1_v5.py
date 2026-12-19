@@ -1,8 +1,8 @@
-"""Track 1 meta-analysis & extended estimator/sensitivity suite (JTM revised v5.0.3, 2026-12-18).
-Zenodo v5.0.3 DOI: 10.5281/zenodo.25372311 | Concept DOI: 10.5281/zenodo.24214866
+"""Track 1 meta-analysis & extended estimator/sensitivity suite (JTM revised v5.0.4, 2026-12-19).
+Zenodo v5.0.4 DOI: 10.5281/zenodo.25405372 | Concept DOI: 10.5281/zenodo.24214866
 Run: python compute_track1_v5.py (needs numpy, scipy).
 Computes DL, HKSJ, 95% PI, Fixed-effect IV, Mantel-Haenszel, global REML, Sidik-Jonkman (SJ),
-Egger, Peters, Harbord, and sensitivity scenarios (Zhu NS-only, Hagag summed controls N=618,
+Egger, Peters, Harbord, and sensitivity scenarios (Zhu saline-only control, Hagag summed controls N=618,
 Mansouri LOO & reduced-denominator, OmpW peptide vs full-length, Behrouz reclassification, OmpA split-control).
 """
 import collections

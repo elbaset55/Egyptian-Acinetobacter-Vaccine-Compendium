@@ -1,9 +1,9 @@
 # ==============================================================================
-# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.3, 2026-12-18)
+# Reproducible R 4.6.2 Verification & Visual Cross-Check Script (v5.0.4, 2026-12-19)
 # Title: Subunit vaccines against carbapenem-resistant Acinetobacter baumannii:
 #        a systematic review and meta-analysis
 # Registration: PROSPERO CRD420261572661
-# Zenodo v5.0.3 DOI: 10.5281/zenodo.25372311 | Concept DOI: 10.5281/zenodo.24214866
+# Zenodo v5.0.4 DOI: 10.5281/zenodo.25405372 | Concept DOI: 10.5281/zenodo.24214866
 # Note: Strictly uses base R (stats, graphics, grDevices) with zero external
 #       package dependencies so verification runs out-of-the-box on R 4.6.2.
 # ==============================================================================
@@ -181,7 +181,7 @@ t_m8$control_survivors[idx_m] <- 4; t_m8$control_n[idx_m] <- 8
 ef_m8 <- compute_yi_vi(t_m8$vaccinated_survivors, t_m8$vaccinated_n, t_m8$control_survivors, t_m8$control_n)
 r_m8 <- dl_pool(ef_m8$yi, ef_m8$vi)
 
-cat(sprintf("  Sensitivity Zhu NS-only (0/6, N=592): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
+cat(sprintf("  Sensitivity Zhu saline-only control (0/6, N=592): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
   exp(r_zhu_ns$mu), exp(r_zhu_ns$wald_ci[1]), exp(r_zhu_ns$wald_ci[2]), exp(r_zhu_ns$hksj_ci[1]), exp(r_zhu_ns$hksj_ci[2])))
 cat(sprintf("  Sensitivity Hagag summed controls (6/30, N=618): DL RR = %.4f [Wald %.2f-%.2f; HKSJ %.2f-%.2f]\n",
   exp(r_hag$mu), exp(r_hag$wald_ci[1]), exp(r_hag$wald_ci[2]), exp(r_hag$hksj_ci[1]), exp(r_hag$hksj_ci[2])))
@@ -236,8 +236,8 @@ segments(loo_s$hksj_lo, ys, loo_s$hksj_hi, ys, col = "#475569", lwd = 1.4)
 points(loo_s$rr, ys, pch = 19, col = "#0f294a", cex = 0.78)
 axis(2, at = ys, labels = loo_s$pub, las = 2, cex.axis = 0.72)
 
-mtext("Base R 4.6.2 Independent Statistical Verification (v5.0.3, 2026-12-18 | k = 23 Expts, N = 598 Mice)", outer = TRUE, side = 3, line = 0.8, cex = 1.05, font = 2)
-mtext(sprintf("Zenodo v5.0.3: 10.5281/zenodo.25372311 (Concept: 10.5281/zenodo.24214866) | DL RR = %.2f [HKSJ %.2f-%.2f] | REML = %.2f | SJ = %.2f | Peters p = %.4f | Harbord p = %.4f",
+mtext("Base R 4.6.2 Independent Statistical Verification (v5.0.4, 2026-12-19 | k = 23 Expts, N = 598 Mice)", outer = TRUE, side = 3, line = 0.8, cex = 1.05, font = 2)
+mtext(sprintf("Zenodo v5.0.4: 10.5281/zenodo.25405372 (Concept: 10.5281/zenodo.24214866) | DL RR = %.2f [HKSJ %.2f-%.2f] | REML = %.2f | SJ = %.2f | Peters p = %.4f | Harbord p = %.4f",
   exp(res_rr$mu), exp(res_rr$hksj_ci[1]), exp(res_rr$hksj_ci[2]), exp(res_reml$mu), exp(res_sj$mu), peters_p, harbord_p),
   outer = TRUE, side = 1, line = 0.6, cex = 0.78, col = "#334155")
 dev.off()

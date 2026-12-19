@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "Subunit and multi-epitope vaccines against carbapenem-resistant Acinetobacter baumannii: open-science data, PRISMA 2020 / SYRCLE matrices, and reproducible meta-analysis compendium"
-version: "5.0.3"
-date-released: "2026-12-18"
-doi: 10.5281/zenodo.25372311
+version: "5.0.4"
+date-released: "2026-12-19"
+doi: 10.5281/zenodo.25405372
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25372311
-    description: "Zenodo archive for release v5.0.3 (2026-12-18)"
+    value: 10.5281/zenodo.25405372
+    description: "Zenodo archive for release v5.0.4 (2026-12-19)"
   - type: doi
     value: 10.5281/zenodo.24214866
     description: "Zenodo Concept DOI representing all versions"

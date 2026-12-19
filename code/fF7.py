@@ -7,7 +7,7 @@ ROWS=[('Solanki & Tiwari, 2018',[2,1,1,1,1,1,0]),('Ahmad et al., 2019',[0,1,1,1,
 ('ud-Din et al., 2022',[2,1,1,1,1,1,1]),('Mahapatra et al., 2022',[0,0,0,1,0,1,1]),('Meskini et al., 2022',[2,1,2,0,1,1,0]),
 ('Akbari et al., 2022',[0,0,2,0,0,1,2]),('Dey et al., 2023',[1,1,0,1,1,1,1]),('Tabibpour et al., 2023',[2,1,1,0,1,1,0]),
 ('Negahdari et al., 2024',[0,0,0,1,0,1,1]),('Hessami et al., 2024',[0,0,1,1,2,1,0]),('Xu et al., 2024',[0,0,1,1,0,2,1]),
-('Sah et al., 2024/2025',[0,0,0,1,0,1,0]),('Jeffreys et al., 2024',[0,0,1,1,1,0,2]),('Ma et al., 2025',[2,1,1,1,1,1,1]),
+('Sah et al., 2025',[0,0,0,1,0,1,0]),('Jeffreys et al., 2024',[0,0,1,1,1,0,2]),('Ma et al., 2025',[2,1,1,1,1,1,1]),
 ('Beig et al., 2025',[2,1,1,1,1,1,1]),('Heidarinia et al., 2025',[0,0,1,1,1,1,0]),('Khadka et al., 2026',[1,1,0,1,1,1,0]),('Prather et al., 2026',[0,0,1,1,0,0,2])]
 EXPECT=[7,5,2,2,2,6,8,3,7,5,6,6,3,5,5,2,5,8,8,4,5,4]
 DOM=['Pan-genome scale (>20 genomes)','Target clinical MDR genomes','Strict β-barrel / ECL excision','Multi-locus regional HLA coverage','Peptide k-mer human proteome screen','AlphaFold2 (>90%) and TLR2/4 docking','Validation depth (MD / in vivo)']

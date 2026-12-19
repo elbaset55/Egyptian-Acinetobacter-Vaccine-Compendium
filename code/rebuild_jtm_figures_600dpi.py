@@ -10,6 +10,7 @@ from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
 from matplotlib.colors import ListedColormap
 import numpy as np
 from scipy import stats as st
+from decimal import Decimal, ROUND_HALF_UP
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
@@ -53,6 +54,11 @@ PURPLE = "#6d28d9"
 AMBER = "#fbbf24"
 SKY = "#e7f1fe"
 Z = an.Z
+
+
+def pct1(a, n):
+    v = (Decimal(a) * Decimal(100) / Decimal(n)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return f"{v}%"
 
 
 def save_600(fig, name):
@@ -225,8 +231,8 @@ def build_fig2():
     for e, yy in rows:
         u = D[e]; w = wts[e]; rr = np.exp(u["y"]); se = u["v"] ** 0.5; l = np.exp(u["y"] - Z * se); h = np.exp(u["y"] + Z * se)
         ax.text(XL + 0.05, yy, LABEL[e], ha="left", va="center", zorder=3, color="#111827")
-        ax.text(XV, yy, f"{u['a']}/{u['n1']} ({100*u['a']/u['n1']:.1f}%)", ha="center", va="center", zorder=3, color="#111827")
-        ax.text(XC, yy, f"{u['c']}/{u['n2']} ({100*u['c']/u['n2']:.1f}%)", ha="center", va="center", zorder=3, color="#111827")
+        ax.text(XV, yy, f"{u['a']}/{u['n1']} ({pct1(u['a'], u['n1'])})", ha="center", va="center", zorder=3, color="#111827")
+        ax.text(XC, yy, f"{u['c']}/{u['n2']} ({pct1(u['c'], u['n2'])})", ha="center", va="center", zorder=3, color="#111827")
         ax.text(XW, yy, f"{w:.1f}", ha="center", va="center", zorder=3, color="#111827")
         ax.plot([fx(max(l, 0.2)), fx(min(h, 400))], [yy, yy], color=NAVY, lw=1.1, zorder=3)
         s = (0.045 + 0.05 * np.sqrt(w / 46.4)) / 2
@@ -375,7 +381,7 @@ def build_fig5():
     fig.text(0.03, 1 - 0.12 / H, f"A  Funnel plot and small-study tests (k = {k} experiments)", fontweight="bold", color=INK, fontsize=8.5, va="top")
     hs = [Patch(fc="#eff6ff", ec="#93c5fd", label="Pseudo 95% limits"), Line2D([0], [0], color="#b91c1c", ls="--", lw=1.2, label=f"Pooled ln(RR) = {mu:.2f}"), Line2D([0], [0], color=SLATE, ls=":", lw=1.0, label="Null, ln(RR) = 0"), Line2D([0], [0], color="#d97706", ls="-.", lw=1.6, label="Egger regression (artifactual)"), Line2D([0], [0], marker="s", color="w", mfc=BLUE, mec=INK, ms=5, label=f"ec = 0 (+0.5 corr.), k = {int((~ec).sum())}"), Line2D([0], [0], marker="o", color="w", mfc=TEAL, mec=INK, ms=5.5, label=f"ec > 0, k = {int(ec.sum())}")]
     ax.legend(handles=hs, loc="upper left", bbox_to_anchor=(1.02, 1.0), frameon=False, fontsize=8)
-    fig.text(4.78 / W, 4.95 / H + 0.04, f"Egger intercept {a:.2f} (SE {sei:.2f}, {pt})\nPeters regression: p = {ph['peters_p']:.2f} (NS)\nHarbord score test: p = {ph['harbord_p']:.2f} (NS)", fontsize=8, va="bottom", color="#111827", linespacing=1.3)
+    fig.text(4.78 / W, 4.95 / H + 0.04, f"Egger intercept {a:.2f} (SE {sei:.2f}, {pt})\nPeters regression: p = {ph['peters_p']:.2f} (n.s.)\nHarbord score test: p = {ph['harbord_p']:.2f} (n.s.)", fontsize=8, va="bottom", color="#111827", linespacing=1.3)
 
     n1, n2 = 15, 21
     # Note: attrition/group-n has 4 unreconciled (Qamsari, Ren, Abdollahi, Mansouri) + 1 cross-figure partition (Zhu 3+6+6=15)
@@ -415,9 +421,9 @@ def build_fig6():
     U = an.build(True); P = an.pooled(U); k = len(U); mu = np.exp(P["mu"])
     y23 = [u["y"] for u in U]; v23 = [u["v"] for u in U]
     reml = an.pool_reml(y23, v23); sj = an.pool_sj(y23, v23)
-    H = 8.45; fig = plt.figure(figsize=(W, H))
+    H = 8.70; fig = plt.figure(figsize=(W, H))
 
-    ax = fig.add_axes([2.85 / W, 5.85 / H, 2.25 / W, 2.15 / H]); ax.set_xscale("log"); ax.set_xlim(0.75, 130)
+    ax = fig.add_axes([2.85 / W, 6.13 / H, 2.25 / W, 2.15 / H]); ax.set_xscale("log"); ax.set_xlim(0.75, 130)
     def qbetween(gs):
         mus = np.array([g["mu"] for g in gs]); ses = np.array([g["se"] for g in gs]); w = 1 / ses ** 2; m = (w * mus).sum() / w.sum()
         Q = (w * (mus - m) ** 2).sum(); df = len(mus) - 1; return Q, df, 1 - st.chi2.cdf(Q, df)
@@ -439,9 +445,10 @@ def build_fig6():
     ax.set_yticks([]); ax.grid(axis="x", ls=":", color="#cbd5e1", lw=0.7); ax.set_axisbelow(True)
     ax.set_xlabel("Subgroup pooled RR [95% Wald CI]", fontweight="bold", color=INK)
     fig.text(0.03, 1 - 0.10 / H, "A  Subgroups by challenge route and adjuvant class", fontweight="bold", color=INK, fontsize=8.5, va="top")
+    fig.text(0.03, 5.47 / H, "Note: Adjuvant subgroups sum to k = 22 (7 + 10 + 5); Zhu 2025 (mixed adjuvant arms) is excluded.", fontsize=8, color="#374151", va="center")
 
     # Panel B
-    bx = fig.add_axes([2.85 / W, 0.90 / H, 2.25 / W, 4.10 / H]); bx.set_xscale("log"); bx.set_xlim(0.9, 45)
+    bx = fig.add_axes([2.85 / W, 0.90 / H, 2.25 / W, 4.08 / H]); bx.set_xscale("log"); bx.set_xlim(0.9, 45)
     def row_hksj(us):
         q = an.pooled(us); r = an.pooled(us, True); return np.exp(q["mu"]), (np.exp(q["hk"][0]), np.exp(q["hk"][1])), 100 * r["mu"]
     inf = [u for u in U if u["exp"] not in ("Rasooli", "Abdollahi")]
@@ -457,11 +464,11 @@ def build_fig6():
         (f"REML random effects (τ² = {reml['tau2']:.2f})", reml["RR"], reml["hksj"], None, "est"),
         (f"Sidik–Jonkman RE (τ² = {sj['tau2']:.2f})", sj["RR"], sj["hksj"], None, "est"),
         ("Mantel–Haenszel (k = 23)", mhr, mhc, None, "fe"),
-        ("Zhu NS-only control (0/6, N = 592)", *row_hksj(U_zhu_ns), "sens"),
+        ("Zhu saline-only control (0/6, N = 592)", *row_hksj(U_zhu_ns), "sens"),
         ("Hagag summed controls (6/30, N = 618)", *row_hksj(U_hag_sum), "sens"),
         ("Omit inferred controls (k = 21)", *row_hksj(inf), "sens"),
         ("IP challenge only (k = 17)", *row_hksj(ip), "sens"),
-        ("Omit Garg 48-h readout (k = 22)", *row_hksj(ng), "sens"),
+        ("Omit Garg 2016 (k = 22)", *row_hksj(ng), "sens"),
         ("Follow-up ≥ 7 days (k = 20)", *row_hksj(fu), "sens"),
         ("Surviving controls only (k = 4)", *row_hksj(ecp), "sens"),
         ("Mansouri n = 8/group check (k = 23)", *row_hksj(U_m8), "sens"),
@@ -483,7 +490,7 @@ def build_fig6():
     bx.xaxis.set_major_locator(FixedLocator([1, 2, 5, 10, 20])); bx.xaxis.set_major_formatter(FixedFormatter(["1", "2", "5", "10", "20"])); bx.xaxis.set_minor_formatter(NullFormatter())
     bx.set_yticks([]); bx.grid(axis="x", ls=":", color="#cbd5e1", lw=0.7); bx.set_axisbelow(True)
     bx.set_xlabel("Pooled RR [95% HKSJ or Wald CI]", fontweight="bold", color=INK)
-    fig.text(0.03, 5.25 / H, "B  Estimator and sensitivity analyses (risk difference in pp where applicable)", fontweight="bold", color=INK, fontsize=8.5, va="top")
+    fig.text(0.03, 5.22 / H, "B  Estimator and sensitivity analyses (risk difference in pp where applicable)", fontweight="bold", color=INK, fontsize=8.5, va="top")
     hs = [Patch(fc=SKY, label=f"Primary HKSJ 95% CI ({np.exp(P['hk'][0]):.2f}–{np.exp(P['hk'][1]):.2f})"), Line2D([0], [0], color="#b91c1c", ls="--", lw=1.1, label=f"Primary pooled RR = {mu:.2f}")]
     fig.legend(handles=hs, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.48, 0.0))
     return fig

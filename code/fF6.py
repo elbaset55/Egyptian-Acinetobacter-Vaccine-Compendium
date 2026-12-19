@@ -39,7 +39,7 @@ def fig6(zhu):
     mhr,mhc=mh(U); L=loo(U); lmin=min(x[1] for x in L); lmax=max(x[1] for x in L)
     N=lambda us: sum(u['n1']+u['n2'] for u in us)
     items=[(f'Primary, all (k = {k}, N = {N(U)})',*row(U,'hk'),'prim'),(f'Fixed-effect IV (k = {k})',mu,tuple(np.exp(P['dl'])),None,'fe'),
-      (f'Omit inferred controls (k = {len(inf)})',*row(inf,'hk'),'sens'),(f'IP challenge only (k = {len(ip)})',*row(ip,'hk'),'sens'),(f'Omit Garg 48-h readout (k = {len(ng)})',*row(ng,'hk'),'sens'),
+      (f'Omit inferred controls (k = {len(inf)})',*row(inf,'hk'),'sens'),(f'IP challenge only (k = {len(ip)})',*row(ip,'hk'),'sens'),(f'Omit Garg 2016 (k = {len(ng)})',*row(ng,'hk'),'sens'),
       (f'Primary-search set (14 + Zhu = {npre} pubs, k = {len(pr)})' if zhu else f'Primary-search set, {npre} pubs (k = {len(pr)})',*row(pr,'hk'),'sens'),(f'Follow-up ≥ 7 days (k = {len(fu)})',*row(fu,'hk'),'sens'),(f'Surviving controls only (k = {len(ecp)})',*row(ecp,'hk'),'sens'),
       (f'Mantel–Haenszel (k = {k})',mhr,mhc,None,'fe'),(f'Leave-one-out range ({len(L)} pubs)',None,(lmin,lmax),None,'loo')]
     nI=len(items); bx.set_ylim(nI-0.4,-0.6)
